@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#d4381c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="退稅小幫手">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>日本退稅試算與機場指引</title>
+<meta name="claude:search" content="日本消費稅退稅網站，有首頁、收據試算、成田與關西機場步驟、退稅公司註冊說明、費率資料與驗證頁。輸入收據金額、店家與退款方式，即時算出扣掉手續費後的實拿金額，並標示能否在機場領現金。白底配朱紅印章與退稅預估單插圖，可加到手機主畫面離線使用。">
+<style>
+/* VOICE everyday travel tool for friends: clear, calm, trustworthy
+   IDEA a Japanese tax refund slip with a vermilion hanko stamp
+   PICTURE the refund slip on the home page, filled live from your receipts
+   COLOUR white ground, sumi ink, vermilion stamp red, indigo support
+   TYPE system CJK sans (works offline), heavy titles, tabular numbers
+   LAYOUT hero band with slip at right, stacks to title, slip, buttons on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181d,#ecebe7);--mute:light-dark(#5b6270,#a4aab3);--line:light-dark(#e5e2dc,#2c3037);--card:light-dark(#ffffff,#1a1d22);--soft:light-dark(#f5f3ef,#1e2228);--red:light-dark(#d4381c,#ff6b4f);--redbg:light-dark(#fdebe6,#3b1d17);--hero:light-dark(#d4381c,#7e2615);--ind:light-dark(#1f4e79,#93bce6);--indbg:light-dark(#e9f1f9,#15263a);--ok:light-dark(#1c6a3b,#86d6a6);--okbg:light-dark(#e3f3e8,#14301f);--warn:light-dark(#8f5300,#f1b960);--warnbg:light-dark(#fff3df,#33270f);--r:14px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "PingFang TC","Noto Sans TC","Microsoft JhengHei",-apple-system,BlinkMacSystemFont,sans-serif;overflow-x:clip}
+a{color:var(--ind)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.top-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:8px max(16px,env(safe-area-inset-left,0px))}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--ink);text-decoration:none;white-space:nowrap;font-size:16px}
+.hanko{width:30px;height:30px;border-radius:50%;border:2.5px solid var(--red);color:var(--red);display:grid;place-items:center;font-size:15px;font-weight:900;transform:rotate(-8deg);flex:none}
+.nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;padding:9px 12px;border-radius:999px;color:var(--mute);text-decoration:none;font-size:15px;font-weight:600;min-height:40px;display:flex;align-items:center}
+.nav a:hover{color:var(--ink);background:var(--soft)}
+.nav a.on{color:#fff;background:var(--red)}
+.nav a:focus-visible{outline:2px solid var(--ind);outline-offset:2px}
+@media(max-width:720px){.top-in{flex-wrap:wrap;gap:4px 10px;padding-bottom:6px}.nav{width:100%;order:2}}
+</style>
+<header class="top"><div class="top-in">
+  <a class="brand" href="#home"><span class="hanko">税</span>日本退稅小幫手</a>
+  <nav class="nav" aria-label="主選單">
+    <a href="#home">首頁</a><a href="#calc">試算</a><a href="#narita">成田</a><a href="#kix">關西</a><a href="#companies">退稅公司</a><a href="#rates">費率資料</a><a href="#unsure">仍不確定</a><a href="#checks">驗證</a>
+  </nav>
+</div></header>
+
+<style>
+.hero{background:var(--hero);color:#fff}
+.hero-in{max-width:1240px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;font-weight:900}
+.hero p{font-size:17px;margin:0 0 22px;max-width:34em;opacity:.95}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.cta a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px}
+.cta .pri{background:#fff;color:#b52d14}.cta .sec{color:#fff;border:1.5px solid rgba(255,255,255,.7)}
+.cta a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.slip{position:relative;background:#fffdf8;color:#1b1c20;border-radius:6px;padding:22px 22px 26px;box-shadow:0 18px 0 -10px rgba(0,0,0,.18);transform:rotate(1.2deg);font-variant-numeric:tabular-nums}
+.slip::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:10px;background:radial-gradient(circle at 7px 10px,transparent 5.5px,#fffdf8 6px) 0 0/14px 10px repeat-x}
+.slip h2{font-size:17px;margin:0 0 2px}.slip .sub{font-size:13px;color:#6a6f78;margin:0 0 14px}
+.slip .row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed #d8d3c8;font-size:15px}
+.slip .row b{white-space:nowrap}
+.slip .big{margin-top:12px}.slip .big span{font-size:13px;color:#6a6f78;display:block}
+.slip .big b{font-size:clamp(30px,4.4vw,44px);line-height:1.1;letter-spacing:-.02em;color:#b52d14;white-space:nowrap}
+.slip .big small{display:block;font-size:13px;color:#6a6f78}
+.stamp{position:absolute;right:18px;top:16px;width:74px;height:74px;border-radius:50%;border:3px solid #d4381c;color:#d4381c;display:grid;place-items:center;text-align:center;font-weight:900;font-size:14px;line-height:1.15;transform:rotate(-14deg);opacity:.85}
+.slip .go{display:inline-block;margin-top:12px;font-size:14px;color:#1f4e79;font-weight:700}
+@media(max-width:820px){.hero-in{grid-template-columns:minmax(0,1fr)}.slip{transform:none;max-width:460px}.cta{order:3}}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.band h2.sec-t{font-size:clamp(24px,3vw,32px);line-height:1.15;letter-spacing:-.01em;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 20px;max-width:46em}
+.steps4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
+.st4{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.st4 .seal{width:52px;height:52px;border-radius:50%;border:2.5px solid var(--red);color:var(--red);display:grid;place-items:center;font-size:22px;font-weight:900;margin-bottom:10px}
+.st4 h3{margin:0 0 6px;font-size:17px}.st4 p{margin:0;font-size:15px;color:var(--mute)}
+.st4.hot{border:2px solid var(--red);background:var(--redbg)}
+@media(max-width:900px){.steps4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.steps4{grid-template-columns:minmax(0,1fr)}}
+.alt{background:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.checks{list-style:none;margin:0;padding:0}
+.checks li{border-bottom:1px solid var(--line)}
+.checks label{display:flex;gap:12px;align-items:flex-start;padding:12px 4px;color:var(--ink);font-size:16px;margin:0;cursor:pointer}
+.checks input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--red)}
+.checks input:checked+span{color:var(--mute);text-decoration:line-through}
+.note-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.note-card h3{margin:0 0 8px;font-size:17px}.note-card p,.note-card li{font-size:15px}
+.note-card ul{margin:0;padding-left:20px}
+.offl{display:flex;gap:10px;align-items:flex-start;border-radius:12px;padding:12px 14px;margin-top:14px;font-size:15px}
+.offl.y{background:var(--okbg);color:var(--ok)}.offl.n{background:var(--warnbg);color:var(--warn)}
+.foot{border-top:1px solid var(--line);padding:22px max(5vw,16px) calc(26px + env(safe-area-inset-bottom,0px));color:var(--mute);font-size:14px}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+</style>
+<main id="main">
+<section id="home">
+  <div class="hero"><div class="hero-in">
+    <div>
+      <h1><span style="white-space:nowrap">日本退稅，</span><span style="white-space:nowrap">先算清楚再出發</span></h1>
+      <p>2026 年 11 月起改成先付含稅價、出境後才退款。輸入收據就能算出扣掉各種手續費後實拿多少，並告訴你能不能在機場領現金。東京、京都、大阪通用。</p>
+      <div class="cta"><a class="pri" href="#calc">開始試算</a><a class="sec" href="#narita">成田機場步驟</a><a class="sec" href="#kix">關西機場步驟</a></div>
+    </div>
+    <div class="slip" aria-live="polite">
+      <div class="stamp">還付<br>見込</div>
+      <h2>退稅預估單</h2>
+      <p class="sub">依試算頁的收據即時計算</p>
+      <div class="row"><span>收據</span><b id="sl-n">0 張</b></div>
+      <div class="row"><span>含稅合計</span><b id="sl-incl">¥0</b></div>
+      <div class="row"><span>出境機場</span><b id="sl-ap">成田機場</b></div>
+      <div class="big"><span>預估實拿</span><b id="sl-net">¥0</b><small id="sl-twd"></small></div>
+      <a class="go" href="#calc" id="sl-go">新增第一張收據</a>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2 class="sec-t">新制退稅四個步驟</h2>
+    <p class="lead">每一步都不能省，尤其第三步：行李託運之後就不能再辦。</p>
+    <div class="steps4">
+      <div class="st4"><div class="seal">買</div><h3>結帳付含稅價</h3><p>出示護照，同店同日未稅滿 5,000 日圓。拿好收據上的 QR code，先問手續費。</p></div>
+      <div class="st4"><div class="seal">登</div><h3>到退稅公司登錄</h3><p>每家退稅公司各登錄一次，填護照與退款方式。當晚在飯店用 Wi-Fi 完成最穩。</p></div>
+      <div class="st4 hot"><div class="seal">関</div><h3>託運前刷護照</h3><p>到機場先找稅關機台，綠燈才去託運。紅燈要出示商品。</p></div>
+      <div class="st4"><div class="seal">返</div><h3>退卡或領現金</h3><p>退卡通常拿得比較多；領現金要看退稅公司與機場是否支援。</p></div>
+    </div>
+  </div></div>
+
+  <div class="band alt"><div class="wrap two">
+    <div>
+      <h2 class="sec-t">出發前檢查</h2>
+      <p class="lead">勾選會記在這支手機上。</p>
+      <ul class="checks" id="checklist"></ul>
+    </div>
+    <div>
+      <div class="note-card">
+        <h3>使用前請先看</h3>
+        <ul>
+          <li>這是個人整理的非官方工具，資料查閱日 2026-12-10，退稅公司與店家可能隨時調整。</li>
+          <li>實際金額以收據、退稅公司畫面與入帳為準。查不到的費率不會當成 0，會標示「最多」或「無法試算」。</li>
+          <li>你輸入的收據只存在自己的瀏覽器，不會傳給任何人。</li>
+          <li>每個數字都附來源與可信度，見「費率資料」與「仍不確定」。</li>
+        </ul>
+        <div class="offl n" id="offl">出發前先打開這個頁面、不要關掉分頁，沒網路時也能繼續試算。</div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<style>
+main>section:not(#home){max-width:920px;margin:0 auto;padding:clamp(20px,3vw,36px) max(16px,env(safe-area-inset-left,0px)) 96px}
+main>section h2{font-size:clamp(26px,3.4vw,36px);line-height:1.12;letter-spacing:-.015em;margin:4px 0 16px}
+h3{font-size:17px;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:0 0 14px}
+label{display:block;font-size:14px;color:var(--mute);margin:0 0 12px;font-weight:600}
+select,input{display:block;width:100%;margin-top:5px;font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 11px;min-height:46px}
+select:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--ind);outline-offset:2px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:480px){.row3,.row2{grid-template-columns:minmax(0,1fr)}}
+.rhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.receipt{border-left:5px solid var(--red)}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--red);color:#fff;border:0;border-radius:12px;padding:0 18px;min-height:46px;font-size:16px;font-weight:700}
+.ghost{background:none;border:1.5px solid var(--line);border-radius:10px;padding:0 14px;min-height:40px;color:var(--mute);font-size:14px;font-weight:600}
+.storeinfo{background:var(--indbg);border-radius:10px;padding:10px 12px;margin:-2px 0 14px;font-size:14px}
+.scline+.scline{border-top:1px dashed color-mix(in srgb,var(--ind) 35%,transparent);margin-top:8px;padding-top:8px}
+.note{color:var(--warn);font-size:13px}.src{color:var(--mute);font-size:13px;overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:12px;border-radius:6px;padding:1px 7px;margin-left:2px;vertical-align:1px;white-space:nowrap;font-weight:700}
+.st-off{background:var(--okbg);color:var(--ok)}.st-two{background:var(--indbg);color:var(--ind)}.st-one{background:var(--warnbg);color:var(--warn)}.st-none{background:var(--redbg);color:var(--red)}.st-user{background:color-mix(in srgb,#7a5cc0 16%,var(--bg));color:light-dark(#57418a,#c3b2ee)}
+.mnotes{margin:-4px 0 12px;padding-left:20px;font-size:13px;color:var(--warn)}
+details.custom{border:1.5px dashed var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px}
+summary{cursor:pointer;color:var(--ind);font-size:15px;font-weight:600;min-height:28px}
+.chk{display:flex;gap:10px;align-items:center;color:var(--ink);margin:8px 0}.chk input{width:20px;height:20px;min-height:0;margin:0;flex:none}
+.result{border-top:1px solid var(--line);padding-top:12px}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:15px;font-variant-numeric:tabular-nums}.kv span{color:var(--mute)}.kv b{white-space:nowrap}
+.f{font-size:13px;color:var(--mute);margin:0 0 4px}
+.net{background:var(--hero);color:#fff;border-radius:12px;padding:12px 14px;margin:10px 0;display:flex;flex-direction:column;font-variant-numeric:tabular-nums}
+.net span{font-size:13px;opacity:.9}.net b{font-size:26px;line-height:1.2}.net small{opacity:.9;font-size:13px}.net.big b{font-size:clamp(28px,5vw,38px)}
+.alert{border-radius:10px;padding:10px 12px;font-size:14px;margin:10px 0}.alert.warn{background:var(--warnbg);color:var(--warn)}.alert.bad{background:var(--redbg);color:var(--red)}
+.warns{font-size:13px;color:var(--warn);padding-left:20px;margin:8px 0}
+.fs{font-size:13px;border-top:1px dashed var(--line);padding:8px 0}.fb{margin:4px 0 4px 8px}.fb b{display:block;color:var(--ind)}
+.muted{color:var(--mute);font-size:14px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:18px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;font-size:13px;min-width:680px;background:var(--card);width:100%}th,td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top;text-align:left}th{background:var(--soft);font-weight:700}
+td.pass{color:var(--ok);font-weight:700}td.fail{color:var(--red);font-weight:700}
+dl{margin:0;font-size:15px}dt{color:var(--mute);font-size:13px;margin-top:10px;font-weight:600}dd{margin:0}
+.step{display:flex;gap:14px}.num{flex:0 0 34px;height:34px;border-radius:50%;border:2.5px solid var(--red);color:var(--red);display:flex;align-items:center;justify-content:center;font-weight:900}
+.step p{margin:4px 0}.step ul{margin:4px 0;padding-left:20px}.step li{margin-bottom:3px}
+.must{border:2px solid var(--red);background:var(--redbg)}.must .num{background:var(--red);color:#fff}
+.tag{display:inline-block;background:var(--red);color:#fff;font-size:13px;border-radius:6px;padding:1px 9px;margin-bottom:4px;font-weight:700}
+.jp{background:var(--soft);border-radius:8px;padding:8px 10px;margin:6px 0;font-size:15px}
+.ulist li{margin-bottom:10px}
+.cashtag{border-radius:10px;padding:10px 12px;font-size:15px;font-weight:700;margin:0 0 10px}.cashtag.yes{background:var(--okbg);color:var(--ok)}.cashtag.no{background:var(--redbg);color:var(--red);border:2px solid var(--red)}
+.cmp{width:100%;border-collapse:collapse;font-size:14px;min-width:0;margin:0 0 10px;background:none}.cmp td{border-bottom:1px solid var(--line);padding:7px 4px}.cmp tr.best td{background:var(--okbg);color:var(--ok);font-weight:700}.cmp td.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--ink);color:var(--bg);padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));display:none;font-variant-numeric:tabular-nums}
+.dock .wrap{max-width:920px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.dock b{font-size:20px;white-space:nowrap}.dock span{font-size:13px;opacity:.8}
+body.v-calc .dock.has{display:block}
+</style>
+
+<section id="calc" hidden>
+  <h2>收據試算</h2>
+  <div class="card">
+    <h3>出發設定</h3>
+    <div class="row2">
+      <label>出境機場<select id="s-airport"><option value="narita">成田機場</option><option value="haneda">羽田機場</option><option value="kix">關西機場</option></select></label>
+      <label>退款用的卡<select id="s-brand"><option value="visa">Visa</option><option value="mc">Mastercard</option><option value="jcb">JCB</option><option value="other">其他</option></select></label>
+    </div>
+    <label>購物地區（只影響店家清單）<select id="s-region"><option value="all">全部</option><option value="tokyo">東京</option><option value="kansai">京都、大阪</option></select></label>
+    <div class="row2">
+      <label>發卡行海外手續費 %<input id="s-issuer" type="number" step="0.01" min="0" placeholder="查不到，請填你的卡"></label>
+      <label>1 美元等於幾日圓（選填）<input id="s-usd" type="number" step="0.01" min="0" placeholder="例如 150"></label>
+    </div>
+    <p class="muted">美元匯率只用於 J-TaxRefund 退 Visa 且退款未滿 2,000 日圓時的 0.70 美元小額費，其他情況不用填。</p>
+    <label>1 日圓等於幾台幣（選填）<input id="s-twd" type="number" step="0.0001" min="0" placeholder="例如 0.21，填了會顯示約略台幣"></label>
+    <p class="muted">沒填的費率不會當成 0，結果會標示「最多」。台幣金額只是用你填的匯率換算，不含入帳時的匯差。</p>
+  </div>
+  <div id="receipts"></div>
+  <div style="display:flex;gap:8px;margin-bottom:12px"><button class="btn" id="add">新增一張收據</button><button class="ghost" id="reset">全部清除</button></div>
+  <div id="total"></div>
+  <div class="card"><h3>退卡還是領現？</h3><p>用本頁費率試算（發卡行海外手續費以 1.5% 假設），<b>大多數情況退卡拿得比較多</b>：領現的 Cash Japan 收退款的 10%、Self Tax Refund 約收 11%，退卡通常只被扣發卡行約 1.5%。</p><ul class="muted"><li>例外一：J-TaxRefund 退 Visa 且退款未滿 2,000 日圓，另扣 0.70 美元，此時 Cash Japan 可能略多。換 Mastercard 或 JCB 就沒有這筆。</li><li>例外二：Cash Japan 若真的套用每筆最多 500 日圓的上限（官方未寫金額），大額退款領現可能追平退卡。</li><li>Global Blue 退非 JCB 卡另有 2% 至 5% 匯兌加成，差距縮小，但通常仍是退卡較多。</li><li>每張收據的結果上方會直接標示能否領現，並並列各方式的實拿。</li></ul></div>
+  <div class="card"><p class="muted">店家手續費四捨五入、消費稅小數捨去為本工具的假設（實際尾數處理查不到），一律以收據與退稅公司畫面為準。</p></div>
+</section>
+
+<section id="guide" hidden>
+  <h2>成田機場退稅步驟</h2>
+  <div class="card step"><div class="num">1</div><div><b>購物時</b><p>出示護照，付含稅價。收據上要有退稅用的 QR code。結帳前先問手續費：</p>
+    <div class="jp">免税の返金手数料はいくらですか？</div><div class="jp">返金はどの会社ですか？空港で現金で受け取れますか？</div>
+    <ul><li>同店同日未稅滿 5,000 日圓才可退，多次購買可請店家合併。</li><li>Harakado、Omokado 的 PIE VAT 要在<b>購買當天</b>到 B1 櫃台辦。</li><li>三越伊勢丹、高島屋也要在<b>購買當天</b>到店內免稅櫃台辦。</li></ul></div></div>
+  <div class="card step"><div class="num">2</div><div><b>登錄退款方式</b><p>掃 QR code 到退稅公司網站或 App 登錄護照與退款方式。</p>
+    <p><b>每家退稅公司都要各自登錄</b>，建議購物當晚在飯店完成：</p><ul><li>J-TaxRefund（<a href="https://j-taxrefund.com/welcome" target="_blank" rel="noopener">官網</a>）：購買隔天起 180 天內。</li><li>JPrefund（<a href="https://jprefund.com/" target="_blank" rel="noopener">官網</a>）：200 天（另有 90 天的說法），要領現先選機場現金。</li><li>PIE VAT（<a href="https://apps.apple.com/us/app/id1438421140" target="_blank" rel="noopener">App Store</a>、<a href="https://play.google.com/store/apps/details?id=io.piesystems.pie" target="_blank" rel="noopener">Google Play</a>）：購買當天在 App 申請，出境後再提領。</li><li>Global Blue（<a href="https://www.globalblue.com/en/shoppers/how-to-shop-tax-free/guides/japan/japan-tax-free-shopping-2026" target="_blank" rel="noopener">官方說明</a>）：可在店內選退款方式，或用 App 登錄卡片。</li><li>Smaregi（<a href="https://tax-refund.smaregi.jp/" target="_blank" rel="noopener">官網</a>）：連動信用卡全額付款免登錄，其他付款方式要登錄。</li></ul><p class="muted">詳細說明見「退稅公司」分頁。</p></div></div>
+  <div class="card step"><div class="num">3</div><div><b>出發前整理行李</b>
+    <ul><li>所有免稅品放在<b>隨身或還沒託運</b>、拿得出來的地方。</li><li>同一張收據缺一件，整張不退。</li><li>藥妝、茶葉、食品在日本拆開用掉就不能退；用掉的要向稅關窗口說明，不要刷機台。</li><li>未稅單價 100 萬日圓以上的錶包，帶上鑑定書或保證書。</li><li>購買隔天算第 1 天，第 90 天前出境並完成稅關確認（例如 11/1 買，最晚隔年 1/30）。</li></ul></div></div>
+  <div class="card step must"><div class="num">4</div><div><span class="tag">託運行李前</span><br><b>稅關確認</b>
+    <p>到航空公司櫃台託運<b>之前</b>，先到稅關退稅處刷護照：</p>
+    <ul><li>T1：中央大樓 4F，安檢前，5:30 至 23:00</li><li>T2：本館 3F，安檢前，5:30 至 23:00</li><li>T3：本館 2F，安檢前，5:30 至 23:00</li></ul>
+    <p>也可用 Visit Japan Web 連稅關專用 Wi-Fi 線上確認（T1 4F、T2 3F、T3 2F 的安檢前區域，限短期滯在身分）。</p>
+    <p><b>行李託運後就不能再辦，也不能把行李領回來。</b></p></div></div>
+  <div class="card step must"><div class="num">5</div><div><span class="tag">託運行李前</span><br><b>看判定結果</b>
+    <ul><li>綠燈：確認完成，可以去託運。</li><li>紅燈：到旁邊的稅關檢查處出示商品，檢查完才去託運。</li></ul></div></div>
+  <div class="card step"><div class="num">6</div><div><b>託運行李、過安檢</b><p>稅關確認完成後才託運。</p></div></div>
+  <div class="card step"><div class="num">7</div><div><b>要領現金的話</b>
+    <ul><li><b>Self Tax Refund</b>（J-TaxRefund、JPrefund 等）：T1 中央大樓 4F、T2 本館 3F，<b>安檢前</b>，6:00 至 24:00。</li>
+    <li><b>Cash Japan</b>（Global Blue、J-TaxRefund、JPrefund）：T1 南北翼 3F、T2 本館 3F、T3 本館 3F，<b>安檢後</b>。營業時間機場官網寫 24 小時，Cash Japan 官網寫 6:00 至 23:00（T3 至 22:00）。</li>
+    <li>Cash Japan 在 T1、T2 只有自助機，每次上限 10 萬日圓；有人櫃台只在 T3（Cash Japan 官網）。從 T1、T2 出境又超過 10 萬，請改用安檢前的 Self Tax Refund 或退卡。</li><li>PIE VAT 不能領現。</li></ul></div></div>
+  <div class="card step"><div class="num">8</div><div><b>退卡的話</b><p>出境後等退稅公司入帳，可在網站或 App 查進度。沒收到請聯絡購物店家或退稅公司，不是找稅關。</p></div></div>
+  <div class="card"><div class="src">來源：<a href="https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html" target="_blank">觀光廳</a>、<a href="https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00050.html" target="_blank">觀光廳出國確認</a>、<a href="https://www.narita-airport.jp/ja/service/exchange/taxrefund/" target="_blank">成田機場</a>、<a href="https://www.cashjapan.com/ja/get-your-refund/" target="_blank">Cash Japan</a>、<a href="https://www.glory.co.jp/selftaxrefund/cht/" target="_blank">Self Tax Refund</a>、<a href="https://pievat.com/tourists/japan/zh-cn/station-list/tokyu-plaza-harakado" target="_blank">PIE VAT Station</a>。查閱日 2026-12-10。</div></div>
+</section>
+
+<section id="kix" hidden>
+  <h2>關西機場退稅步驟</h2>
+  <div class="alert warn">關西機場<b>沒有 Self Tax Refund</b>，領現金只能用 Cash Japan，而且要過出境審查後才能領。試算請把出境機場選「關西機場」。</div>
+  <div class="card step"><div class="num">1</div><div><b>購物時</b><p>出示護照，付含稅價。結帳前先問手續費與退稅公司（日文問法見「成田指引」第 1 步）。</p>
+    <ul><li>同店同日未稅滿 5,000 日圓才可退。</li>
+    <li><b>高島屋（大阪、京都）與阪急</b>：購物<b>當天</b>要到店內免稅櫃台辦理，隔天不能補辦。京都高島屋櫃台在百貨 7F，10:30 至 20:00；阪急本店在 B1 海外顧客櫃台或 1F 免稅櫃台。</li>
+    <li>京都高島屋館內的一保堂、丸久小山園等茶葉專櫃，走高島屋的免稅櫃台，手續費依高島屋計算。</li></ul></div></div>
+  <div class="card step"><div class="num">2</div><div><b>登錄退款方式</b><p>掃收據上的 QR code 登錄護照與退款方式，各公司期限見「成田指引」第 2 步。</p></div></div>
+  <div class="card step"><div class="num">3</div><div><b>出發前整理行李</b><ul><li>免稅品放在拿得出來的地方，同一張收據缺一件整張不退。</li><li>藥妝、茶葉、食品在日本拆開用掉就不能退。</li><li>購買隔天算第 1 天，第 90 天前出境並完成稅關確認（例如 11/1 買，最晚隔年 1/30）。</li></ul></div></div>
+  <div class="card step must"><div class="num">4</div><div><span class="tag">託運行李前</span><br><b>稅關確認</b>
+    <ul><li>T1：4F 國際線出發大廳，免稅手續機台 12 台（稅關官方圖示）。</li><li>T2：機台 4 台，樓層官方說明沒寫，到現場看指標。</li><li>稅關機台營業時間：查不到。</li></ul>
+    <p>也可用 Visit Japan Web 連出發大廳的稅關專用 Wi-Fi 線上確認，稅關建議用這個方式避開排隊。</p>
+    <p><b>行李託運後就不能再辦。</b></p></div></div>
+  <div class="card step must"><div class="num">5</div><div><span class="tag">託運行李前</span><br><b>看判定結果</b><ul><li>綠燈：完成，可以去託運。</li><li>紅燈：到稅關檢查處出示商品，檢查完才去託運。</li></ul></div></div>
+  <div class="card step"><div class="num">6</div><div><b>託運行李、過出境審查</b></div></div>
+  <div class="card step"><div class="num">7</div><div><b>要領現金的話（出境審查後）</b>
+    <ul><li><b>Cash Japan</b>（Global Blue、J-TaxRefund、JPrefund）：T1 3F，7:00 至 24:00，有人工櫃台與自助機；T2 1F，24 小時，只有自助機（Cash Japan 官網）。</li>
+    <li>另一說：T1 在 4F，T2 櫃台 5:00 至 23:00（民報整理），兩者不一致，以現場為準。</li>
+    <li>自助機每次上限 10 萬日圓，超過要找 T1 有人櫃台。</li>
+    <li>PIE VAT 不能領現。</li></ul></div></div>
+  <div class="card step"><div class="num">8</div><div><b>市區先領現金（選擇性）</b>
+    <ul><li>Yodobashi 梅田、京都店的免稅櫃台可選現金當場領，需登錄本人信用卡擔保，也可辦 Global Blue 特約店的單（僅單一媒體來源）。</li>
+    <li>大丸大阪有信用卡擔保的先領現櫃台（僅單一部落格來源）。</li>
+    <li>市區先領了，出境時仍要做第 4 步的稅關確認，否則會從擔保的卡扣回。</li></ul></div></div>
+  <div class="card"><div class="src">來源：<a href="https://www.customs.go.jp/osaka/about/images/kix_tax%20refund_jp.pdf" target="_blank">大阪稅關：關西機場免稅手續</a>、<a href="https://www.cashjapan.com/ja/get-your-refund/" target="_blank">Cash Japan</a>、<a href="https://www.glory.co.jp/selftaxrefund/cht/" target="_blank">Self Tax Refund 據點</a>、<a href="https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html" target="_blank">觀光廳</a>、<a href="https://www.takashimaya.co.jp/kyoto/specialtystores/service/taxfree/" target="_blank">京都高島屋</a>、<a href="https://global.hankyu-hanshin-dept.co.jp/store/hankyuhonten/service/" target="_blank">阪急本店</a>、<a href="https://www.peoplenews.tw/?p=64283" target="_blank">民報</a>。查閱日 2026-12-10。</div></div>
+</section>
+
+<section id="co" hidden><h2>各退稅公司規定</h2><div id="companies"></div></section>
+<section id="data" hidden><h2>費率資料表</h2><p class="muted">試算器所有數字都來自這兩張表。狀態：官方確認、兩個以上來源一致、僅單一來源、查不到。衝突的數字拆成說法 A、B 並列。</p><div id="ratetable"></div></section>
+<section id="unc" hidden><h2>仍不確定的項目</h2><div class="card" id="uncertain"></div></section>
+<section id="test" hidden><h2>試算驗證</h2><div class="card" id="tests"></div></section>
+</main>
+<div class="dock" id="dock"><div class="wrap"><div><span id="dk-l">合計實拿</span><br><b id="dk-v">¥0</b></div><span id="dk-r"></span></div></div>
+<footer class="foot"><div class="wrap"><span>日本退稅小幫手｜非官方個人整理，資料查閱日 2026-12-10</span><span>金額以收據與退稅公司畫面為準</span></div></footer>
+<script>
+// ===== 資料：所有費率集中於此 =====
+const CHECKED = "2026-12-10";
+
+const SRC = {
+  mlit21: {n: "觀光廳：リファンド方式とは", u: "https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html", t: "政府"},
+  mlit23: {n: "觀光廳：旅行者 FAQ", u: "https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00023.html", t: "政府"},
+  mlit44: {n: "觀光廳：返金手續 FAQ", u: "https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00044.html", t: "政府"},
+  mlit50: {n: "觀光廳：出國與稅關確認", u: "https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00050.html", t: "政府"},
+  customs: {n: "日本稅關", u: "https://www.customs.go.jp/kaigairyoko/taxrefund/jpn.htm", t: "政府"},
+  narita: {n: "成田機場：消費稅返金", u: "https://www.narita-airport.jp/ja/service/exchange/taxrefund/", t: "機場官方"},
+  cjTerms: {n: "Cash Japan 利用規約", u: "https://www.cashjapan.com/ja/terms-and-conditions/", t: "業者官方"},
+  cjGet: {n: "Cash Japan 稅關確認與領現", u: "https://www.cashjapan.com/ja/get-your-refund/", t: "業者官方"},
+  glory: {n: "Self Tax Refund（Glory）", u: "https://www.glory.co.jp/selftaxrefund/cht/", t: "業者官方"},
+  taxfreejp: {n: "taxfree.jp 現金退稅", u: "https://taxfree.jp/en/cash-refund/", t: "彙整網站"},
+  linCash: {n: "林氏璧：機場退現金", u: "https://linshibi.com/?p=53179", t: "部落格"},
+  linStore: {n: "林氏璧：店家手續費整理", u: "https://linshibi.com/?p=53059", t: "部落格"},
+  beurFee: {n: "BeurLife：手續費整理", u: "https://www.beurlife.com/2026/11/japan_tax_refund_fee.html", t: "部落格"},
+  beurPlat: {n: "BeurLife：4大平台", u: "https://www.beurlife.com/2026/11/tip_of_jtaxrefund_jprefund_globalblue_pievat.html", t: "部落格"},
+  pieHelp: {n: "PIE VAT 說明中心", u: "https://help.pievat.com/en/articles/17765315-what-fees-apply-when-using-pie-vat-in-japan", t: "業者官方"},
+  gbTerms: {n: "Global Blue 旅客條款", u: "https://www.globalblue.com/en/shoppers/legal-information/tfs-terms-conditions", t: "業者官方"},
+  jptCard: {n: "jptaxrefund：退信用卡", u: "https://jptaxrefund.com/blog/tax-refund-to-credit-card", t: "彙整網站"},
+  jptJpr: {n: "jptaxrefund：JPrefund", u: "https://jptaxrefund.com/blog/jprefund-guide", t: "彙整網站"},
+  jptJtr: {n: "jptaxrefund：J-TaxRefund", u: "https://jptaxrefund.com/blog/j-taxrefund-guide", t: "彙整網站"},
+  jptApps: {n: "jptaxrefund：退稅 App", u: "https://jptaxrefund.com/blog/japan-tax-refund-apps", t: "彙整網站"},
+  jptMethods: {n: "jptaxrefund：店家公告手續費", u: "https://jptaxrefund.com/refund-methods", t: "彙整網站"},
+  lightsplit: {n: "Lightsplit 計算機", u: "https://lightsplit.com/tools/japan-tax-refund", t: "彙整網站"},
+  buyit: {n: "Buy It There", u: "https://buyitthere.net/posts/global-blue-or-planet/", t: "部落格"},
+  jpwalk: {n: "JPWalk", u: "https://jpwalk.net/japan-guide/japan-taxfree-2026/", t: "部落格"},
+  jpwalkUq: {n: "JPWalk：UNIQLO", u: "https://jpwalk.net/japan-guide/uniqlo-taxfree/", t: "部落格"},
+  teamtw: {n: "TeamTaiwan：UNIQLO", u: "https://teamtaiwan.jp/shopping/japan-uniqlo-kyoto-flagship-2026", t: "部落格"},
+  jrg: {n: "japanrefundguide", u: "https://japanrefundguide.com/", t: "彙整網站"},
+  jrgSd: {n: "japanrefundguide：Smart Detax", u: "https://japanrefundguide.com/operators/smart-detax/", t: "彙整網站"},
+  sdShop: {n: "SmartDetax 店家頁", u: "https://smartdetax.com/%E3%83%AA%E3%83%95%E3%82%A1%E3%83%B3%E3%83%89-refund/", t: "業者官方"},
+  sdIntro: {n: "SmartDetax 料金方案", u: "https://smartdetax.com/intro/", t: "業者官方"},
+  conqJj: {n: "CONQTRIP：J-TaxRefund", u: "https://conqtrip.com/japan/tax-refund/en/providers/jj-tax-free/", t: "彙整網站"},
+  conqPie: {n: "CONQTRIP：PIE VAT", u: "https://conqtrip.com/japan/tax-refund/providers/pie-vat/", t: "彙整網站"},
+  conqStores: {n: "CONQTRIP：商店一覽", u: "https://conqtrip.com/japan/tax-refund/stores/", t: "彙整網站"},
+  tripfun: {n: "TripFun", u: "https://tripfun.app/jp-tax-refund", t: "彙整網站"},
+  ppih: {n: "PPIH 新聞稿", u: "https://digitalpr.jp/r/145069", t: "店家官方"},
+  taka: {n: "高島屋官網", u: "https://www.takashimaya.co.jp/store/special/tax_refund_procedure/index_cn.html", t: "店家官方"},
+  isetan: {n: "三越伊勢丹公告", u: "https://www.isetan.mistore.jp/common/important_news/importantnews_detail024.html", t: "店家官方"},
+  tvbs: {n: "TVBS", u: "https://news.tvbs.com.tw/world/4042460", t: "媒體"},
+  harakado: {n: "東急 Plaza 原宿 Harakado", u: "https://tokyu-plaza.com/harakado/facility/detail/15", t: "店家官方"},
+  pieStation: {n: "PIE VAT Station 原宿", u: "https://pievat.com/tourists/japan/zh-cn/station-list/tokyu-plaza-harakado", t: "業者官方"},
+  prtimes: {n: "PR TIMES：まちごと免税", u: "https://prtimes.jp/main/html/rd/p/000000117.000082580.html", t: "業者官方"},
+  weilai: {n: "緯來新聞", u: "https://tw.news.yahoo.com/%E6%97%A5%E6%9C%AC%E9%80%80%E7%A8%85%E6%96%B0%E5%88%B6%E4%B8%8A%E8%B7%AF-%E9%80%80%E7%A8%85%E6%89%8B%E7%BA%8C%E8%B2%BB%E6%9C%80%E9%AB%9810-%E5%B9%B3%E5%8F%B0-%E6%A9%9F%E5%A0%B4%E6%94%B6%E8%B2%BB%E5%85%A8%E5%85%AC%E9%96%8B-034300908.html", t: "媒體"},
+  yahooAbc: {n: "Yahoo 新聞", u: "https://tw.news.yahoo.com/%E6%97%A5%E6%9C%AC%E9%80%80%E7%A8%85%E6%96%B0%E5%88%B6%E5%85%A8%E6%94%BB%E7%95%A5-4%E6%AD%A5%E9%A9%9F%E6%95%99%E4%BD%A0%E6%80%8E%E9%BA%BC%E5%81%9A-%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A0%85-%E6%AC%A1%E7%9C%8B-092600103.html", t: "媒體"},
+  wells: {n: "WellsTsai", u: "https://wellstsai.com/single-page-conclusion/japan-tax-refund-2026.html", t: "部落格"},
+  onitsuka: {n: "Onitsuka Tiger 退換貨", u: "https://www.onitsukatiger.com/jp/ja-jp/store-return-policy", t: "店家官方"},
+  tfKomehyo: {n: "taxfree.jp：KOMEHYO", u: "https://taxfree.jp/en/tax-free-shops/komehyo", t: "彙整網站"},
+  tfBic: {n: "taxfree.jp：BicCamera", u: "https://taxfree.jp/en/tax-free-shops/bic-camera", t: "彙整網站"},
+  tfHoka: {n: "taxfree.jp：HOKA", u: "https://taxfree.jp/en/tax-free-shops/hoka", t: "彙整網站"},
+  tfJpr: {n: "taxfree.jp：JPrefund", u: "https://taxfree.jp/en/tax-refund-operators/jprefund/", t: "彙整網站"},
+  ljBic: {n: "LIVE JAPAN：BicCamera 退稅手續費 0 日圓", u: "https://livejapan.com/en/article-a0006089/", t: "媒體"},
+  tfjp: {n: "taxfree.jp 品牌退稅資訊", u: "https://taxfree.jp/en/tax-free-shops/", t: "彙整網站"},
+  tfPolo: {n: "taxfree.jp：Polo Ralph Lauren", u: "https://taxfree.jp/en/tax-free-shops/polo-ralph-lauren", t: "彙整網站"},
+  tfSmaregi: {n: "taxfree.jp：Smaregi", u: "https://taxfree.jp/en/tax-refund-operators/smaregi/", t: "彙整網站"},
+  tfGb: {n: "taxfree.jp：Global Blue", u: "https://taxfree.jp/en/tax-refund-operators/global-blue/", t: "彙整網站"},
+  rlFlagship: {n: "Ralph Lauren 東京旗艦店介紹", u: "https://www.ralphlauren.ch/flagship-stores/tokyo/70701450", t: "店家官方"},
+  hbGuide: {n: "Highsnobiety 東京購物指南", u: "https://highsnobiety.com/p/tokyo-shopping-guide", t: "媒體"},
+  bufferStore: {n: "Buffer Store 店舖資訊", u: "https://haveagood-holiday.com/en/articles/buffer-fast-times-at-ridgemont-high-collection", t: "媒體"},
+  satDkym: {n: "Saturdays NYC 代官山店", u: "https://www.saturdaysnyc.com/blogs/stores/tokyo", t: "店家官方"},
+  satParco: {n: "澀谷 PARCO：Saturdays NYC", u: "https://en.shibuya.parco.jp/shop/detail/?cd=025825", t: "商場官方"},
+  dsmg: {n: "GINZA KOMATSU：DSMG", u: "https://mitsui-shopping-park.com/en/urban/komatsu/store/600264.html", t: "商場官方"},
+  kixCustoms: {n: "大阪稅關：關西機場免稅手續", u: "https://www.customs.go.jp/osaka/about/images/kix_tax%20refund_jp.pdf", t: "政府"},
+  takaKyoto: {n: "京都高島屋 S.C. 免稅說明", u: "https://www.takashimaya.co.jp/kyoto/specialtystores/service/taxfree/", t: "店家官方"},
+  hankyuOff: {n: "阪急本店 服務說明", u: "https://global.hankyu-hanshin-dept.co.jp/store/hankyuhonten/service/", t: "店家官方"},
+  peoplenews: {n: "民報：各機場退稅機台", u: "https://www.peoplenews.tw/?p=64283", t: "媒體"},
+  peoplenews2: {n: "民報：Yodobashi 市區退稅", u: "https://www.peoplenews.tw/?p=64287", t: "媒體"},
+  aviation: {n: "Aviation Wire：Cash Japan 6 空港", u: "https://www.aviationwire.jp/?p=352751", t: "媒體"},
+  ntaLeaf: {n: "國稅廳：旅客退稅流程傳單", u: "https://www.nta.go.jp/publication/pamph/shohi/menzei/201805/pdf/0026011-052_01.pdf", t: "政府"},
+  tfJtr: {n: "taxfree.jp：J-TaxRefund", u: "https://taxfree.jp/en/tax-refund-operators/j-and-j-tax-free/", t: "彙整網站"},
+  gbJapan: {n: "Global Blue：日本退稅說明", u: "https://www.globalblue.com/en/shoppers/how-to-shop-tax-free/destinations/japan", t: "業者官方"},
+  jptGb: {n: "jptaxrefund：Global Blue", u: "https://jptaxrefund.com/blog/global-blue-guide", t: "彙整網站"},
+  jprGuide: {n: "jprefundtax：JPrefund 註冊教學", u: "https://jprefundtax.com/guides/jprefund-registration/", t: "彙整網站"},
+  sugiOff: {n: "SUGI 藥局官網（英文）", u: "https://www.sugi-net.jp/en/", t: "店家官方"},
+  nta90: {n: "國稅廳：新制說明（90 天計算方式）", u: "https://www.nta.go.jp/publication/pamph/shohi/menzei/202506/pdf/0025006-106.pdf", t: "政府"},
+  foodTax: {n: "Selectra：減稅法案眾議院通過", u: "https://selectra.jp/money/news/shohizei-genzei-seiritsu", t: "媒體"},
+  iwatani: {n: "稅務事務所說明", u: "https://iwatani-gontax.jp/chinajp/3596/", t: "部落格"}
+};
+
+// 狀態
+const ST = {OFF: "官方確認", TWO: "兩個以上來源一致", ONE: "僅單一來源", NONE: "查不到", USER: "使用者自訂", USERINFO: "使用者提供"};
+
+// 退稅公司
+// cash: 可用的領現系統；null 表示查不到
+const COMPANIES = {
+  jtr: {name: "J-TaxRefund（J&J Tax Free）", cash: {cashjapan: true, str: true}},
+  gb: {name: "Global Blue", cash: {cashjapan: true, str: false}},
+  jpr: {name: "JPrefund（Smart Detax）", cash: {cashjapan: true, str: true}, cashCap: 100000},
+  pie: {name: "PIE VAT", cash: {cashjapan: false, str: false}},
+  smaregi: {name: "Smaregi", cash: {cashjapan: false, str: false}},
+  unknown: {name: "查不到", cash: null}
+};
+
+// 機場與可用的領現系統
+const AIRPORTS = {
+  narita: {name: "成田機場", systems: {cashjapan: true, str: true}, cjCounter: "成田 T3 有人櫃台（T1、T2 只有自助機；從 T1、T2 出境到不了 T3，請改用安檢前的 Self Tax Refund 或退卡）", where: {cashjapan: "安檢後", str: "安檢前"}},
+  haneda: {name: "羽田機場", systems: {cashjapan: false, str: true}, cjCounter: "", where: {str: "安檢前"}},
+  kix: {name: "關西機場", systems: {cashjapan: true, str: false}, cjCounter: "關西 T1 有人櫃台（T2 只有自助機）", where: {cashjapan: "出境審查後"}}
+};
+
+// 店家手續費模型
+// pretax: 未稅價 bp（萬分比）；range: 未稅價區間；taxShare: 消費稅額 bp；
+// taxTier: 高島屋分級；incl: 含稅價 bp；fixed: 每張收據定額；unknown: 查不到
+function sc(label, co, fee, status, srcs, note) { return {label, co, fee, status, srcs, note: note || ""}; }
+
+const STORES = [
+  // 藥妝與雜貨
+  {id: "donki", cat: "藥妝與雜貨", name: "唐吉訶德（含 MEGA）", sc: [sc("", "jtr", {k: "pretax", bp: 0}, ST.OFF, ["ppih", "beurFee"], "申請免手續費；機場領現另收領現系統的費用")]},
+  {id: "tsuruha", cat: "藥妝與雜貨", name: "鶴羽藥妝", sc: [sc("", "jtr", {k: "pretax", bp: 0}, ST.TWO, ["beurFee", "linStore", "tvbs"])]},
+  {id: "daikoku", cat: "藥妝與雜貨", name: "大國藥妝", sc: [sc("", "jtr", {k: "pretax", bp: 0}, ST.TWO, ["beurFee", "linStore"])]},
+  {id: "matsukiyo", cat: "藥妝與雜貨", name: "松本清", sc: [sc("", "jtr", {k: "pretax", bp: 33}, ST.TWO, ["beurFee", "linStore"])]},
+  {id: "cocokara", cat: "藥妝與雜貨", name: "Cocokara Fine", sc: [sc("", "jtr", {k: "pretax", bp: 33}, ST.TWO, ["beurFee", "linStore"])]},
+  {id: "sundrug", cat: "藥妝與雜貨", name: "SunDrug", sc: [
+    sc("說法 A", "jtr", {k: "pretax", bp: 0}, ST.ONE, ["beurFee", "tfjp"], "taxfree.jp 也列為 J-TaxRefund（只確認退稅公司，費率仍只有一個來源）"),
+    sc("說法 B", "gb", {k: "pretax", bp: 156}, ST.ONE, ["linStore"], "只根據一張單")]},
+  {id: "sugi", cat: "藥妝與雜貨", name: "SUGI 藥局", sc: [sc("", "gb", {k: "pretax", bp: 0}, ST.OFF, ["sugiOff", "beurFee"], "官網：全店退稅手續費 0 日圓（2026-12-10 確認），原本每筆 160 日圓的說法已刪除；退稅公司為 Global Blue 屬彙整網站引述，請以收據為準")]},
+  {id: "cosmos", cat: "藥妝與雜貨", name: "COSMOS 藥妝", sc: [sc("", "jpr", {k: "pretax", bp: 0}, ST.ONE, ["beurFee"])]},
+  {id: "welcia", cat: "藥妝與雜貨", name: "Welcia", sc: [sc("", "jpr", {k: "pretax", bp: 118}, ST.ONE, ["linStore"])]},
+  {id: "3coins", cat: "藥妝與雜貨", name: "3COINS", sc: [sc("", "jpr", {k: "fixed", yen: 320}, ST.ONE, ["beurFee"], "每張收據定額，小額消費很不划算")]},
+  // 電器
+  {id: "bic", cat: "電器", name: "BicCamera", sc: [sc("", "jtr", {k: "pretax", bp: 0}, ST.TWO, ["tfBic", "ljBic", "beurFee"], "taxfree.jp 列為 J-TaxRefund；BicCamera 負擔退款手續費，但機場領現仍收領現系統費用，此優惠可能不經通知結束")]},
+  // 百貨
+  {id: "takashimaya", cat: "百貨公司", name: "高島屋", sc: [sc("", "gb", {k: "taxTier"}, ST.OFF, ["taka", "takaKyoto", "jptMethods"], "消費稅額的 23%；當日未稅合計 100 萬日圓以上為 21%；購物當天要到免稅櫃台；京都高島屋官網同樣費率；另扣匯兌與國際卡組織費用")]},
+  {id: "daimaru", cat: "百貨公司", name: "大丸、松坂屋", sc: [sc("", "gb", {k: "pretax", bp: 230}, ST.TWO, ["jptMethods", "beurFee", "linStore"], "彙整網站引述官網最高 2.3%（官網原文未核對），本表以 2.3% 計；大阪大丸有信用卡擔保先領現櫃台（單一來源）")]},
+  {id: "isetan", cat: "百貨公司", name: "三越伊勢丹", sc: [
+    sc("說法 A", "gb", {k: "pretax", bp: 155}, ST.ONE, ["beurFee", "conqStores"], "官方公告（2026-12-10 重新確認）沒寫費率，只寫購買當天要到免稅櫃台辦理；CONQTRIP 無法核對，實際只有一個來源"),
+    sc("說法 B", "gb", {k: "pretax", bp: 230}, ST.ONE, ["linStore", "conqStores"], "官方公告未寫費率；CONQTRIP 無法核對，實際只有一個來源")]},
+  {id: "tobu", cat: "百貨公司", name: "東武百貨", sc: [sc("", "jtr", {k: "pretax", bp: 100}, ST.TWO, ["beurFee", "linStore", "tvbs"])]},
+  {id: "keio", cat: "百貨公司", name: "京王百貨", sc: [sc("", "jtr", {k: "pretax", bp: 150}, ST.ONE, ["beurFee"])]},
+  {id: "odakyu", cat: "百貨公司", name: "小田急百貨", sc: [sc("", "jtr", {k: "pretax", bp: 150}, ST.ONE, ["beurFee", "conqStores"], "CONQTRIP 無法核對，實際只有一個來源")]},
+  {id: "matsuya", cat: "百貨公司", name: "松屋銀座", sc: [sc("", "jtr", {k: "incl", bp: 215}, ST.TWO, ["beurFee", "linStore"], "以含稅價計算")]},
+  {id: "marui", cat: "百貨公司", name: "丸井 OIOI", sc: [sc("", "gb", {k: "pretax", bp: 155}, ST.ONE, ["beurFee", "conqStores"], "CONQTRIP 無法核對，實際只有一個來源")]},
+  {id: "seibu", cat: "百貨公司", name: "西武百貨", sc: [sc("", "gb", {k: "range", lo: 155, hi: 300}, ST.ONE, ["conqStores"])]},
+  {id: "lumine", cat: "百貨公司", name: "LUMINE", sc: [
+    sc("說法 A", "jtr", {k: "taxShare", bp: 2420}, ST.TWO, ["linStore", "jrg"]),
+    sc("說法 B", "gb", {k: "taxShare", bp: 2420}, ST.ONE, ["beurFee"], "費率相同，但退稅公司寫成 Global Blue")]},
+  // 服飾
+  {id: "uniqlo", cat: "服飾", name: "UNIQLO", sc: [sc("", "jtr", {k: "taxShare", bp: 1000}, ST.TWO, ["teamtw", "jpwalkUq"], "部落格引述官方 FAQ 約 10%（官方原文未核對），從退款中扣")]},
+  {id: "gu", cat: "服飾", name: "GU", sc: [sc("", "jtr", {k: "taxShare", bp: 1000}, ST.TWO, ["jpwalkUq", "beurFee"], "約等於未稅 1%")]},
+  // 原宿
+  {id: "harakado", cat: "原宿與澀谷", name: "Harakado、Omokado（PIE VAT Station）", sc: [sc("", "pie", {k: "range", lo: 150, hi: 300}, ST.OFF, ["pieHelp", "harakado", "pieStation"], "必須在購買當天到櫃台辦理；費率只有官方區間")]},
+  {id: "hjsmall", cat: "原宿與澀谷", name: "原宿周邊小店（有加入 PIE VAT Station）", sc: [sc("", "pie", {k: "range", lo: 150, hi: 300}, ST.OFF, ["prtimes", "pieHelp"], "哪些店加入查不到，購物時看店內告示")]},
+  {id: "s109", cat: "原宿與澀谷", name: "SHIBUYA109", sc: [sc("", "pie", {k: "pretax", bp: 155}, ST.TWO, ["beurFee", "weilai"])]},
+  {id: "laforet", cat: "原宿與澀谷", name: "Laforet 原宿", sc: [sc("", "unknown", {k: "unknown"}, ST.NONE, [])]},
+  {id: "hjother", cat: "原宿與澀谷", name: "原宿其他設計小店", sc: [sc("", "unknown", {k: "unknown"}, ST.NONE, [], "請在店內問清楚後用自訂費率")]},
+  // 運動
+  {id: "abc", cat: "運動品牌", name: "ABC-MART", sc: [sc("", "jtr", {k: "pretax", bp: 150}, ST.TWO, ["linStore", "conqStores", "yahooAbc"], "分店可能不同")]},
+  {id: "onitsuka", cat: "運動品牌", name: "Onitsuka Tiger", sc: [sc("", "gb", {k: "pretax", bp: 200}, ST.ONE, ["linStore", "conqStores"], "官方：11/1 起免稅購買不接受退貨退款；CONQTRIP 無法核對，實際只有一個來源")]},
+  {id: "alpen", cat: "運動品牌", name: "Alpen", sc: [sc("", "jpr", {k: "pretax", bp: 200}, ST.ONE, ["linStore"])]},
+  {id: "murasaki", cat: "運動品牌", name: "MURASAKI SPORTS", sc: [sc("", "jpr", {k: "range", lo: 200, hi: 300}, ST.TWO, ["beurFee", "linStore"], "依分店不同")]},
+  {id: "hoka", cat: "運動品牌", name: "HOKA（原宿直營店等）", sc: [sc("", "unknown", {k: "unknown"}, ST.NONE, ["tfHoka"], "taxfree.jp 寫退稅公司要依店確認；商場內的店可能走商場的退稅系統")]},
+  {id: "montbell", cat: "運動品牌", name: "mont-bell", sc: [sc("", "pie", {k: "range", lo: 200, hi: 300}, ST.TWO, ["beurFee", "conqPie", "weilai"], "百貨內專櫃依百貨費率")]},
+  {id: "nike", cat: "運動品牌", name: "Nike 直營", sc: [sc("", "unknown", {k: "unknown"}, ST.NONE, [])]},
+  {id: "adidas", cat: "運動品牌", name: "adidas 直營", sc: [sc("", "unknown", {k: "unknown"}, ST.NONE, [])]},
+  {id: "asics", cat: "運動品牌", name: "ASICS 直營", sc: [sc("", "unknown", {k: "unknown"}, ST.NONE, [])]},
+  {id: "xebio", cat: "運動品牌", name: "Xebio", sc: [sc("", "unknown", {k: "unknown"}, ST.NONE, [])]},
+  // 二手
+  {id: "2nd", cat: "二手錶包", name: "2nd STREET", sc: [sc("", "jtr", {k: "pretax", bp: 150}, ST.ONE, ["linStore"])]},
+  {id: "amore", cat: "二手錶包", name: "AMORE", sc: [sc("", "smaregi", {k: "pretax", bp: 197}, ST.ONE, ["linStore"])]},
+  {id: "komehyo", cat: "二手錶包", name: "KOMEHYO", sc: [sc("", "jpr", {k: "unknown"}, ST.USERINFO, ["tfKomehyo"], "JPrefund（SmartDetax）：使用者提供，taxfree.jp 也列為 JPrefund，可能依分店不同；店家手續費查不到")]},
+  {id: "daikokuya", cat: "二手錶包", name: "大黑屋", sc: [sc("", "unknown", {k: "unknown"}, ST.NONE, [])]},
+  {id: "brandoff", cat: "二手錶包", name: "BRAND OFF", sc: [sc("", "unknown", {k: "unknown"}, ST.NONE, [])]},
+  // 茶
+  {id: "tea", cat: "抹茶與茶具", name: "茶葉、抹茶、茶具店", sc: [sc("", "unknown", {k: "unknown"}, ST.NONE, [], "先確認是否為免稅店；百貨地下街專櫃可能走百貨退稅（京都高島屋內的茶葉專櫃請選高島屋）")]},
+  // 潮牌與選物店（2026-12-10 使用者提供退稅公司資訊）
+  {id: "rrl", cat: "潮牌與選物店", name: "RRL、Ralph Lauren", sc: [sc("", "gb", {k: "unknown"}, ST.USERINFO, ["tfPolo", "tfGb", "rlFlagship"], "Global Blue：使用者提供，taxfree.jp 也列 Polo Ralph Lauren 為 Global Blue；Global Blue 沒有統一費率，服務費印在退稅單上，到時手動填入")]},
+  {id: "neighborhood", cat: "潮牌與選物店", name: "NEIGHBORHOOD 路面店（原宿本店、澀谷店）", noTaxFree: true, sc: [sc("", "unknown", {k: "none"}, ST.USERINFO, [], "使用者提供：路面獨立門市不提供免稅；要退稅請到有專櫃的百貨或選品店購買，並選該店家")]},
+  {id: "buffer", cat: "潮牌與選物店", region: "tokyo", name: "Buffer、HUMAN MADE", sc: [sc("", "smaregi", {k: "unknown"}, ST.USERINFO, ["tfSmaregi", "bufferStore"], "Smaregi（使用者提供）；手續費由店家公告，查不到；不能在機場領現（Cash Japan、Self Tax Refund 名單都沒有）")]},
+  {id: "noah", cat: "潮牌與選物店", name: "NOAH", sc: [
+    sc("說法 A", "gb", {k: "unknown"}, ST.USERINFO, ["hbGuide"], "使用者提供：Global Blue 或 J-TaxRefund；手續費未知"),
+    sc("說法 B", "jtr", {k: "unknown"}, ST.USERINFO, ["hbGuide"], "以收據上的 QR code 確認是哪一家")]},
+  {id: "saturdays", cat: "潮牌與選物店", name: "Saturdays NYC（代官山、澀谷 PARCO 等）", sc: [sc("", "unknown", {k: "unknown"}, ST.NONE, ["satDkym", "satParco"], "澀谷 PARCO 3F 店在官網標示 TAX FREE；退稅公司與手續費查不到")]},
+  {id: "supreme", cat: "潮牌與選物店", name: "Supreme 路面店", noTaxFree: true, sc: [sc("", "unknown", {k: "none"}, ST.USERINFO, [], "使用者提供：路面獨立門市不提供免稅；可在 Dover Street Market 或有專櫃的百貨、選品店購買，依該店退稅系統")]},
+  {id: "dsmg", cat: "潮牌與選物店", region: "tokyo", name: "Dover Street Market Ginza", sc: [sc("", "unknown", {k: "unknown"}, ST.NONE, ["dsmg"], "商場頁面標示可免稅；退稅公司與手續費查不到；使用者提供：Supreme 等品牌可在這裡依本店系統退稅")]},
+  // 關西
+  {id: "hankyu", cat: "關西百貨與商場", region: "kansai", name: "阪急百貨（梅田本店等）", sc: [sc("", "gb", {k: "tierPretax", tiers: [[0, 230], [1000000, 210], [3000000, 180], [10000000, 160]]}, ST.TWO, ["linStore", "beurFee", "hankyuOff"], "官網確認為 Global Blue、須購物當天到櫃台；費率未稅 2.3%，當日 100 萬以上 2.1% 兩篇一致，300 萬以上 1.8%、1,000 萬以上 1.6% 只有一篇")]},
+  {id: "hanshin", cat: "關西百貨與商場", region: "kansai", name: "阪神百貨", sc: [sc("", "gb", {k: "pretax", bp: 155}, ST.ONE, ["beurFee"])]},
+  {id: "kintetsu", cat: "關西百貨與商場", region: "kansai", name: "近鐵百貨（阿倍野 HARUKAS）", sc: [sc("", "gb", {k: "pretax", bp: 230}, ST.ONE, ["linStore"], "文章說不排除分級，未確認")]},
+  {id: "jrisetan", cat: "關西百貨與商場", region: "kansai", name: "JR 京都伊勢丹", sc: [sc("", "gb", {k: "unknown"}, ST.NONE, ["tfjp"], "taxfree.jp 列為 Global Blue（可能依分店不同）；官網的 1.55% 說明是舊制，新制費率查不到")]},
+  {id: "gfo", cat: "關西百貨與商場", region: "kansai", name: "GRAND FRONT OSAKA", sc: [sc("", "jpr", {k: "pretax", bp: 150}, ST.TWO, ["linStore", "beurFee"])]},
+  {id: "joshin", cat: "關西百貨與商場", region: "kansai", name: "上新電機 Joshin", sc: [sc("", "jtr", {k: "pretax", bp: 100}, ST.ONE, ["beurFee"])]},
+  {id: "edion", cat: "關西百貨與商場", region: "kansai", name: "EDION", sc: [sc("", "gb", {k: "fixed", yen: 210}, ST.ONE, ["linStore"], "每筆定額，難波店未個別確認")]},
+  {id: "kyotea", cat: "關西百貨與商場", region: "kansai", name: "京都茶舖本店（一保堂、丸久小山園、伊藤久右衛門等）", sc: [sc("", "unknown", {k: "unknown"}, ST.NONE, [], "本店是否為免稅店與費率查不到；在高島屋專櫃買請選高島屋")]},
+  // 自訂
+  {id: "custom", cat: "其他", name: "其他店家（自訂費率）", sc: [sc("", "unknown", {k: "unknown"}, ST.NONE, [], "請在下方填寫退稅公司與手續費")]}
+];
+
+const TOKYO_ONLY = ["isetan", "tobu", "keio", "odakyu", "matsuya", "seibu", "lumine", "harakado", "hjsmall", "s109", "laforet", "hjother"];
+STORES.forEach(s => { if (!s.region) s.region = TOKYO_ONLY.includes(s.id) ? "tokyo" : "all"; });
+
+// taxfree.jp 確認退稅公司（2026-12-10，只確認公司，不含費率）
+const TFJP_OK = ["hankyu", "hanshin", "kintetsu", "daimaru", "takashimaya", "marui", "seibu", "isetan", "matsuya", "uniqlo", "gu", "abc", "matsukiyo", "montbell"];
+STORES.forEach(s => { if (TFJP_OK.includes(s.id)) s.sc.forEach(x => { if (!x.srcs.includes("tfjp")) x.srcs.push("tfjp"); x.note = (x.note ? x.note + "；" : "") + "taxfree.jp 確認退稅公司一致"; }); });
+
+// 退款方式的費用（第二層）
+const METHOD_RULES = {
+  jtrVisa: {usd: 0.70, under: 2000, status: ST.TWO, srcs: ["beurPlat", "jptJtr"]},
+  gbScheme: {eurMax: 1, status: ST.TWO, srcs: ["lightsplit", "buyit"], note: "出處為 2023 年條款轉載"},
+  gbFx: {loBp: 200, hiBp: 500, status: ST.ONE, srcs: ["jptCard"], note: "一般條款 2% 至 4%、說明中心 3% 至 5%，兩者衝突，取 2% 至 5% 區間；JCB 以日圓入帳不適用"},
+  jprMaybe: {bp: 500, status: ST.TWO, srcs: ["jptJpr", "jrg"], note: "旅客回報約 5%，未列入計算，只提醒"},
+  pieWithdraw: {lo: 28, hi: 36, status: ST.OFF, srcs: ["pieHelp"]},
+  cashjapan: {bp: 1000, min: 100, max: 500, status: ST.OFF, srcs: ["cjTerms"], minmaxStatus: ST.TWO, minmaxSrcs: ["linCash", "lightsplit"]},
+  str: {bp: 110, altTaxBp: 1100, status: ST.TWO, srcs: ["taxfreejp", "linCash"], minRefund: 100}
+};
+
+// 制度與費率總表（非店家）
+const RULE_ROWS = [
+  ["適用門檻", "同店同日未稅滿 5,000 日圓", "未稅價", "下限 5,000，無上限", ["mlit21"], ST.OFF],
+  ["出境期限", "購買日起 90 天內出境並接受稅關確認；購買隔天算第 1 天，到第 90 天為止（例如 11/1 買，最晚隔年 1/30）", "天數", "國稅廳說明明定購買當天不算", ["customs", "mlit21", "nta90", "wells"], ST.OFF],
+  ["託運前完成", "行李託運後不能再辦，也不能領回行李", "無", "無", ["mlit21", "mlit23"], ST.OFF],
+  ["整張收據不退", "同張收據缺一件，整張收據都不退", "收據", "無", ["mlit50"], ST.OFF],
+  ["消耗品已使用", "在日本用掉就不能退，要向稅關窗口申報", "無", "無", ["mlit23"], ST.OFF],
+  ["手續費誰負擔", "法規未規定，政府不收手續費", "無", "無", ["mlit44"], ST.OFF],
+  ["高價品", "未稅單價 100 萬日圓以上，可能要出示鑑定書或保證書", "未稅單價", "無", ["mlit50"], ST.OFF],
+  ["消費稅計算", "10%：含稅 × 10 ÷ 110；8%：含稅 × 8 ÷ 108", "含稅價", "本工具小數捨去", ["iwatani"], ST.ONE],
+  ["Cash Japan 手續費", "退稅公司指示退款額的 10%", "退款額", "見下列", ["cjTerms"], ST.OFF],
+  ["Cash Japan 上下限", "每筆最低 100、最高 500 日圓", "每筆", "官方只寫可能適用", ["linCash", "lightsplit"], ST.TWO],
+  ["Cash Japan 尾數", "以 50 日圓調整：01 至 24 捨、25 至 49 進、51 至 74 捨、75 至 99 進", "實拿", "無", ["cjTerms", "taxfreejp"], ST.OFF],
+  ["Cash Japan 可領公司", "Global Blue、J&J Tax Free、JPrefund", "無", "無", ["cjGet"], ST.OFF],
+  ["Cash Japan 自助機上限", "每次 10 萬日圓；成田 T3、關西 T1 有人櫃台可處理更高金額", "每次", "無", ["cjGet"], ST.OFF],
+  ["Cash Japan 成田時間（說法 A）", "24 小時", "無", "無", ["narita"], ST.OFF],
+  ["Cash Japan 成田時間（說法 B）", "T1、T2 為 6:00 至 23:00；T3 為 6:00 至 22:00", "無", "無", ["cjGet"], ST.OFF],
+  ["Self Tax Refund 手續費（說法 A）", "未稅價 1.1%，或依合作公司另訂", "未稅價", "無", ["taxfreejp", "linCash"], ST.TWO],
+  ["Self Tax Refund 手續費（說法 B）", "退稅額的 11%（8% 食品時與說法 A 不同）", "消費稅額", "無", ["linCash"], ST.ONE],
+  ["Self Tax Refund 尾數", "未滿 100 日圓捨去", "實拿", "最低退款 100，上限 100 萬", ["taxfreejp", "glory"], ST.TWO],
+  ["Self Tax Refund 可領公司", "J&J Tax Free、JPrefund、Planet、AddSmart、LINKTIVITY、IntaSect", "無", "無", ["glory"], ST.OFF],
+  ["PIE VAT 服務費", "未稅價 1.5% 至 3.0%", "未稅價", "依商場", ["pieHelp"], ST.OFF],
+  ["PIE VAT 提領費", "未稅價 0.28% 至 0.36%", "未稅價", "無", ["pieHelp"], ST.OFF],
+  ["PIE VAT 現金", "不能領現（兩家領現系統名單都沒有）", "無", "無", ["cjGet", "glory"], ST.OFF],
+  ["Global Blue 服務費", "印在退稅單上，無公開統一費率", "看單據", "無", ["gbTerms"], ST.OFF],
+  ["Global Blue 匯兌加成", "一般條款 2% 至 4%，說明中心 3% 至 5%（非 JCB）", "退款額", "本工具取 2% 至 5%", ["jptCard"], ST.ONE],
+  ["Global Blue 刷卡小額費", "每張單最多 1 歐元（2023 年條款）", "每張單", "只提醒", ["lightsplit", "buyit"], ST.TWO],
+  ["J-TaxRefund Visa 小額費", "扣店家費後未滿 2,000 日圓，每筆 0.70 美元", "每筆", "門檻 2,000", ["beurPlat", "jptJtr"], ST.TWO],
+  ["J-TaxRefund 登錄期限", "購買隔天起 180 天", "天數", "無", ["lightsplit", "jptJtr"], ST.TWO],
+  ["J-TaxRefund 匯款門檻（說法 A）", "退稅額 10 萬日圓以上", "退款額", "無", ["jptApps", "conqJj"], ST.ONE],
+  ["J-TaxRefund 匯款門檻（說法 B）", "退稅額 100 萬日圓", "退款額", "無", ["jpwalk"], ST.ONE],
+  ["JPrefund 費用（說法 A）", "旅客回報每次約 5%", "退款額", "只提醒", ["jptJpr", "jrg"], ST.TWO],
+  ["JPrefund 費用（說法 B）", "依方式與金額收匯款費，約免稅金額 0.1 至 0.5%", "免稅金額", "給店家看的頁面", ["sdShop"], ST.OFF],
+  ["JPrefund 店家方案", "免費型（旅客負擔）、免稅額 1.5%、每台每月 7,000 日圓；旅客負擔金額未公開", "無", "無", ["sdIntro"], ST.OFF],
+  ["JPrefund 現金上限", "機場領現每趟 10 萬日圓", "每趟", "無", ["jptApps"], ST.ONE],
+  ["JPrefund 登錄期限（說法 A）", "購買後 200 天", "天數", "無", ["jptJpr", "tripfun"], ST.TWO],
+  ["JPrefund 登錄期限（說法 B）", "90 天", "天數", "無", ["jrgSd"], ST.ONE],
+  ["關西稅關確認", "T1 4F 機台 12 台；T2 機台 4 台（樓層未寫）；託運前辦；可用 VJW 專用 Wi-Fi", "無", "時間查不到", ["kixCustoms", "mlit21"], ST.OFF],
+  ["關西 Cash Japan（說法 A）", "出境審查後；T1 3F 7:00 至 24:00 櫃台與自助機；T2 1F 24 小時自助機", "無", "自助機每次 10 萬", ["cjGet", "aviation"], ST.OFF],
+  ["關西 Cash Japan（說法 B）", "T1 4F、T2 1F；T1 櫃台 7:00 至 24:00、T2 櫃台 5:00 至 23:00", "無", "無", ["peoplenews"], ST.ONE],
+  ["關西 Self Tax Refund", "沒有據點（據點清單只有羽田、成田、那霸）", "無", "無", ["glory"], ST.OFF],
+  ["京都、大阪市區先領現", "Yodobashi 梅田、京都店可當場領現，需信用卡擔保", "無", "無", ["peoplenews2"], ST.ONE],
+  ["台灣發卡行海外手續費", "查不到，各銀行不同", "無", "請自行填入", [], ST.NONE]
+];
+
+// 登錄方式與官方連結（2026-12-10 查閱）
+const REG = {
+  jtr: {need: "需要。掃收據或店內的 QR code，或直接開官網建立帳號，用手機鏡頭讀護照，再設定退款方式。只有網站，沒有 App。購買隔天起 180 天內完成。", links: [["J-TaxRefund 官網", "https://j-taxrefund.com/welcome"]], src: ["tfJtr", "jptJtr", "conqJj"], warn: "另有網站寫官網是 j-taxrefund.jp，該網址讀取失敗未能確認；建議直接掃收據上的 QR code 進入。"},
+  gb: {need: "看店家。結帳時可在店內選退款方式（例如當場登記信用卡），之後也可在 App 新增或修改；高島屋、阪急要在購物當天到店內免稅櫃台辦。查進度用 App。", links: [["Global Blue 日本退稅說明（內有 App 下載）", "https://www.globalblue.com/en/shoppers/how-to-shop-tax-free/guides/japan/japan-tax-free-shopping-2026"]], src: ["gbJapan", "jptGb"], warn: "App 名稱為 Global Blue Shop Tax Free，請認明開發者是 Global Blue。官方頁面為動態網頁，本頁只核對到搜尋摘要。"},
+  jpr: {need: "需要。到官網註冊護照、住址、退款方式，再逐筆加入購買紀錄（掃 QR code 或輸入 20 位數字）。只有網站，沒有 App，Google 搜不太到，請認明網址。購買後 200 天內（另有 90 天的說法）。", links: [["JPrefund 官網", "https://jprefund.com/"]], src: ["jptJpr", "jprGuide"], warn: "退款帳戶必須是護照本人名下。"},
+  pie: {need: "需要。先下載 App，購買當天帶 App、護照、收據與商品到 PIE VAT 櫃台申請，出境後在 App 按提領。", links: [["App Store", "https://apps.apple.com/us/app/id1438421140"], ["Google Play", "https://play.google.com/store/apps/details?id=io.piesystems.pie"]], src: ["pieStation", "pieHelp"]},
+  smaregi: {need: "看付款方式。用 Smaregi 連動的信用卡或銀聯卡全額付款時免註冊，自動退回原卡；付現金、QR 支付、交通卡或分開付款時要註冊帳號、登錄護照並綁定購買紀錄。", links: [["Smaregi Tax Refund", "https://tax-refund.smaregi.jp/"]], src: ["tfSmaregi"]}
+};
+const linkList = L => L.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join("、");
+
+const COMPANY_INFO = [
+  {co: "jtr", methods: "信用卡、簽帳卡、預付卡（需 3D 驗證）、支付寶、微信支付、銀行匯款、機場現金", cash: "可：Cash Japan（安檢後）與 Self Tax Refund（安檢前）", deadline: "購買隔天起 180 天", fee: "店家手續費；退 Visa 且退款未滿 2,000 日圓另收 0.70 美元", srcs: ["conqJj", "jptJtr", "beurPlat", "glory", "cjGet"]},
+  {co: "gb", methods: "Visa、Mastercard、AMEX、JCB、銀聯、支付寶；市區退稅處現金", cash: "成田可：只有 Cash Japan（安檢後）。羽田不可", deadline: "查不到", fee: "服務費印在退稅單上；非 JCB 卡另有匯兌加成 2% 至 5%；每張單可能最多 1 歐元", srcs: ["gbTerms", "jptCard", "lightsplit", "cjGet"]},
+  {co: "jpr", methods: "信用卡、Alipay+、WeChat Pay、Wise 銀行匯款、機場現金", cash: "可：Cash Japan 與 Self Tax Refund；每趟上限 10 萬日圓", deadline: "購買後 200 天（另有 90 天的說法）", fee: "店家手續費；旅客回報可能另扣約 5%", srcs: ["jptJpr", "sdShop", "sdIntro", "glory", "cjGet"]},
+  {co: "smaregi", methods: "用 Smaregi 連動的信用卡或銀聯卡全額付款時，自動退回原卡；其他付款方式要到網站登記卡片或 QR 支付（使用者提供：Visa、Mastercard、JCB、支付寶、微信等，依店家設定）", cash: "", deadline: "稅關確認後 90 天內到網站選退款方式", fee: "依店家公告，查不到", srcs: ["tfSmaregi"]},
+  {co: "pie", methods: "信用卡、簽帳卡、銀行匯款、PayPal、微信支付", cash: "不可", deadline: "購買當天要在 App 或櫃台申請", fee: "服務費未稅 1.5% 至 3.0%，加提領費 0.28% 至 0.36%", srcs: ["pieHelp", "pieStation", "conqPie"]}
+];
+
+const UNCERTAIN = [
+  "三越伊勢丹手續費：1.55% 與 2.3% 兩說並列，官方公告（2026-12-10 重新確認）沒寫費率，只寫購買當天要到免稅櫃台辦理；兩說各自只有一個可核對的來源。",
+  "SunDrug、LUMINE：退稅公司說法不一致，會影響能否在羽田領現。",
+  "Cash Japan 每筆 100 至 500 日圓上下限：官方只寫可能適用，沒寫金額，試算同時算套用與不套用。",
+  "Cash Japan 成田營業時間：機場官網寫 24 小時，Cash Japan 官網寫 6:00 至 23:00（T3 至 22:00）。",
+  "關西 Cash Japan 位置與時間：Cash Japan 官網寫 T1 3F、T2 櫃台無；民報寫 T1 4F、T2 櫃台 5:00 至 23:00。關西稅關機台的營業時間與 T2 樓層查不到。",
+  "阪急 300 萬以上 1.8%、1,000 萬以上 1.6%，以及阪神 1.55%、近鐵 2.3%、Joshin 1%、EDION 210 日圓：都只有單一來源。",
+  "JR 京都伊勢丹新制費率（taxfree.jp 列為 Global Blue）、京都茶舖本店是否為免稅店：查不到。",
+  "taxfree.jp 交叉比對（2026-12-10）：只列退稅公司，不列手續費。退稅公司一致的有阪急、阪神、近鐵、大丸、高島屋、丸井、西武、三越伊勢丹、松屋銀座、UNIQLO、GU、ABC-MART、松本清、SunDrug（說法 A）、mont-bell、Polo Ralph Lauren；唐吉訶德、Welcia、3COINS、COSMOS、Onitsuka Tiger 在該站標示未確認；潮牌、京王、小田急、東武、LUMINE、SUGI、鶴羽、2nd STREET 在該站找不到頁面。",
+  "潮牌：RRL、Ralph Lauren（Global Blue）、Buffer、HUMAN MADE（Smaregi）、NOAH（Global Blue 或 J-TaxRefund）的退稅公司為使用者提供，手續費都查不到（Global Blue 無統一費率、Smaregi 由店家公告）；NEIGHBORHOOD、Supreme 路面店不提供免稅（使用者提供）；Saturdays NYC、Dover Street Market Ginza 的退稅公司查不到。到店看收據後用「手動修改費率」試算。",
+  "全國連鎖店（藥妝、UNIQLO、運動品牌、大丸、高島屋）以東京查到的費率套用到關西分店，分店可能不同。",
+  "Self Tax Refund 手續費：未稅 1.1% 或稅額 11%，買 8% 食品時結果不同，試算兩者並列。",
+  "Global Blue 匯兌加成 2% 至 5% 與每張單 1 歐元：資料來源少且偏舊。",
+  "JPrefund 約 5%：來自旅客回報，官方沒公開旅客負擔金額，只列提醒。",
+  "JPrefund 登錄期限 200 天或 90 天；J-TaxRefund 銀行匯款門檻 10 萬或 100 萬日圓。",
+  "店家手續費與消費稅的尾數處理：查不到，本工具手續費四捨五入、稅額小數捨去。用含稅價輸入時，推算的未稅價可能比店家實際未稅價多 1 日圓，剛好在 5,000 門檻邊緣時會跳出提醒。",
+  "J-TaxRefund 與 JPrefund 官網是動態網頁，工具讀不到，相關費率只能靠其他網站引述。",
+  "查不到的店家：Laforet 原宿、Nike、adidas、ASICS 直營、Xebio、HOKA、大黑屋、BRAND OFF、多數茶葉與茶具店。KOMEHYO 已確認為 JPrefund，但手續費查不到。",
+  "台灣發卡行對退款入帳是否收海外手續費：查不到，請依自己的卡填寫。"
+];
+
+// 來源重新核對結果（2026-12-10）
+const SRC_OK = ["sugiOff","nta90","foodTax","tfSmaregi","tfJtr","pieStation","tfKomehyo","tfBic","tfHoka","tfJpr","tfjp","tfPolo","tfSmaregi","tfGb","kixCustoms","takaKyoto","hankyuOff","mlit21","mlit23","mlit44","mlit50","customs","narita","cjTerms","cjGet","glory","taxfreejp","linCash","linStore","beurFee","beurPlat","pieHelp","jptJpr","jptJtr","jptApps","jptMethods","jptCard","lightsplit","buyit","jpwalk","jpwalkUq","teamtw","jrg","jrgSd","sdIntro","tripfun","ppih","taka","isetan","tvbs","harakado","pieStation","prtimes","weilai","yahooAbc","wells","onitsuka","iwatani"];
+const SRC_FAIL = {ntaLeaf: "PDF 只看過搜尋摘要", gbJapan: "動態網頁，只看過搜尋摘要", jptGb: "只看過搜尋摘要", jprGuide: "只看過搜尋摘要", ljBic: "只看過搜尋摘要", rlFlagship: "只看過搜尋摘要", hbGuide: "只看過搜尋摘要", bufferStore: "只看過搜尋摘要", satDkym: "只看過搜尋摘要", satParco: "只看過搜尋摘要", dsmg: "只看過搜尋摘要", aviation: "付費牆，只看過搜尋摘要（引述關西機場公司：現金在出境審查後領）", peoplenews: "只看過搜尋摘要", peoplenews2: "只看過搜尋摘要", conqJj: "網站禁止工具讀取，只看過搜尋摘要", conqPie: "網站禁止工具讀取，只看過搜尋摘要", conqStores: "網站禁止工具讀取，只看過搜尋摘要", gbTerms: "動態網頁，重新開啟時讀不到內文，研究時的搜尋摘要有此條文", sdShop: "重新開啟時讀取錯誤，研究時的搜尋摘要有此內容"};
+UNCERTAIN.push("重新核對時讀不到的來源：CONQTRIP（禁止工具讀取）、Global Blue 旅客條款、SmartDetax 店家頁。用到這些來源的數字（例如西武百貨只靠 CONQTRIP）可信度較低。");
+UNCERTAIN.push("2027 年 4 月起食品消費稅可能從 8% 降到 1%，為期兩年：法案已於 2026/11/6 通過眾議院，執政黨目標在 12/12 臨時國會結束前通過參議院，但在參議院未過半，尚未成立。若成真，2027/4 以後買的茶葉與食品退稅會很少；試算時稅率仍可自選。");
+
+// ===== 計算引擎 =====
+const fmt = n => (Math.round(n)).toLocaleString("en-US");
+const pctStr = bp => (bp / 100).toFixed(bp % 100 === 0 ? 0 : (bp % 10 === 0 ? 1 : 2)) + "%";
+
+// 消費稅與未稅價（整數運算，稅額小數無條件捨去）
+function taxBase(amount, type, R) {
+  amount = Math.floor(amount);
+  if (type === "incl") {
+    const tax = Math.floor(amount * R / (100 + R));
+    const minPretax = Math.floor((amount - 1) * 100 / (100 + R)) + 1;
+    return {incl: amount, pretax: amount - tax, tax, minPretax,
+      f: `消費稅 = 含稅 ${fmt(amount)} × ${R} ÷ ${100 + R} = ${fmt(tax)}（小數捨去）`};
+  }
+  const tax = Math.floor(amount * R / 100);
+  return {incl: amount + tax, pretax: amount, tax, minPretax: amount,
+    f: `消費稅 = 未稅 ${fmt(amount)} × ${R}% = ${fmt(tax)}（小數捨去）`};
+}
+
+// 店家手續費：回傳 [{fee, f}]（區間時兩個值）
+function storeFees(m, b) {
+  const r = (base, bp) => Math.round(base * bp / 10000);
+  switch (m.k) {
+    case "pretax": return [{fee: r(b.pretax, m.bp), f: `店家手續費 = 未稅 ${fmt(b.pretax)} × ${pctStr(m.bp)} = ${fmt(r(b.pretax, m.bp))}`}];
+    case "range": return [m.lo, m.hi].map(bp => ({fee: r(b.pretax, bp), f: `店家手續費 = 未稅 ${fmt(b.pretax)} × ${pctStr(bp)} = ${fmt(r(b.pretax, bp))}`}));
+    case "taxShare": return [{fee: r(b.tax, m.bp), f: `店家手續費 = 消費稅 ${fmt(b.tax)} × ${pctStr(m.bp)} = ${fmt(r(b.tax, m.bp))}`}];
+    case "taxTier": { const day = Math.max(b.pretax, b.dayPretax || 0), bp = day >= 1000000 ? 2100 : 2300;
+      return [{fee: r(b.tax, bp), f: `店家手續費 = 消費稅 ${fmt(b.tax)} × ${pctStr(bp)}（當日未稅合計 ${fmt(day)}，${day >= 1000000 ? "100 萬以上" : "未滿 100 萬"}）= ${fmt(r(b.tax, bp))}`}]; }
+    case "tierPretax": { const day = Math.max(b.pretax, b.dayPretax || 0); let bp = m.tiers[0][1]; for (const [min, v] of m.tiers) if (day >= min) bp = v;
+      return [{fee: r(b.pretax, bp), f: `店家手續費 = 未稅 ${fmt(b.pretax)} × ${pctStr(bp)}（當日未稅合計 ${fmt(day)}）= ${fmt(r(b.pretax, bp))}`}]; }
+    case "incl": return [{fee: r(b.incl, m.bp), f: `店家手續費 = 含稅 ${fmt(b.incl)} × ${pctStr(m.bp)} = ${fmt(r(b.incl, m.bp))}`}];
+    case "fixed": return [{fee: m.yen, f: `店家手續費 = 每張收據定額 ${fmt(m.yen)}`}];
+    default: return null;
+  }
+}
+
+// Cash Japan 尾數：以 50 日圓為單位，餘數 25 以上進位
+function round50(v) { const r = ((v % 50) + 50) % 50; return r === 0 ? v : (r < 25 ? v - r : v + (50 - r)); }
+
+// 退款方式能否使用
+function methodAvail(co, method, airport) {
+  if (method === "card") return {ok: true};
+  const sys = method === "cashjapan" ? "Cash Japan" : "Self Tax Refund";
+  if (!AIRPORTS[airport].systems[method]) return {ok: false, reason: `${AIRPORTS[airport].name}沒有 ${sys}`};
+  const c = COMPANIES[co];
+  if (!c.cash) return {ok: false, reason: `查不到 ${c.name} 能否在 ${sys} 領現`};
+  if (!c.cash[method]) return {ok: false, reason: `${c.name} 不支援 ${sys}`};
+  return {ok: true};
+}
+
+// 單一情境計算：回傳各變體，取最差與最好
+function calcScenario(scn, b, method, s) {
+  const out = {variants: [], warns: [], upper: false, unknown: false};
+  const sfs = storeFees(scn.fee, b);
+  if (!sfs) { out.unknown = true; out.warns.push("店家手續費查不到，無法試算"); return out; }
+  const co = scn.co;
+  for (const sf of sfs) {
+    const refund = Math.max(0, b.tax - sf.fee);
+    const base = {store: sf.fee, f: [sf.f, `退稅公司退款額 = ${fmt(b.tax)} 減 ${fmt(sf.fee)} = ${fmt(refund)}`]};
+    if (method === "card") {
+      // 平台費
+      let plats = [{fee: 0, f: null}], fxs = [{fee: 0, f: null}];
+      if (co === "jtr" && s.brand === "visa" && refund < METHOD_RULES.jtrVisa.under) {
+        if (s.usd) { const y = Math.round(0.70 * s.usd); plats = [{fee: y, f: `Visa 小額費 = 0.70 美元 × ${s.usd} = ${fmt(y)}（退款未滿 2,000）`}]; }
+        else { out.upper = true; out.warns.push("退款未滿 2,000 日圓，J-TaxRefund 退 Visa 另收 0.70 美元；未輸入美元匯率，結果未扣此項"); }
+      }
+      if (co === "pie") plats = [METHOD_RULES.pieWithdraw.lo, METHOD_RULES.pieWithdraw.hi].map(bp => { const y = Math.round(b.pretax * bp / 10000); return {fee: y, f: `PIE VAT 提領費 = 未稅 ${fmt(b.pretax)} × ${pctStr(bp)} = ${fmt(y)}`}; });
+      if (co === "smaregi" || co === "unknown") { out.upper = true; out.warns.push("查不到此退稅公司的退款方式費用，結果未扣此項"); }
+      if (co === "jpr") { const y = Math.round(refund * METHOD_RULES.jprMaybe.bp / 10000); out.warns.push(`JPrefund 可能另扣約 5%（約 ${fmt(y)} 日圓），來自旅客回報，未列入計算`); }
+      if (co === "gb") {
+        out.warns.push("Global Blue 每張單可能另扣最多 1 歐元（2023 年條款資料），未列入計算");
+        if (s.brand !== "jcb") fxs = [METHOD_RULES.gbFx.loBp, METHOD_RULES.gbFx.hiBp].map(bp => ({bp, fee: null}));
+      }
+      for (const p of plats) {
+        const after = refund - p.fee;
+        for (const x of fxs) {
+          let gbfx = 0, fl = [];
+          if (x.bp) { gbfx = Math.round(after * x.bp / 10000); fl.push(`Global Blue 匯兌加成 = ${fmt(after)} × ${pctStr(x.bp)} = ${fmt(gbfx)}（非 JCB 卡）`); }
+          const after2 = after - gbfx;
+          let iss = 0;
+          if (s.issuer !== null && s.issuer !== undefined && s.issuer !== "") { iss = Math.round(after2 * Number(s.issuer) / 100); fl.push(`發卡行海外手續費 = ${fmt(after2)} × ${s.issuer}% = ${fmt(iss)}`); }
+          const net = Math.max(0, after2 - iss);
+          out.variants.push({store: sf.fee, method: p.fee, fx: gbfx + iss, net,
+            f: base.f.concat(p.f ? [p.f] : [], fl, [`實拿 = ${fmt(net)}`])});
+        }
+      }
+      if (s.issuer === null || s.issuer === undefined || s.issuer === "") { out.upper = true; }
+    } else if (method === "cashjapan") {
+      const R = METHOD_RULES.cashjapan;
+      const raw = Math.round(refund * R.bp / 10000);
+      const opts = [{fee: raw, lab: "不套上下限"}, {fee: Math.min(Math.max(raw, R.min), R.max), lab: "套用每筆 100 至 500"}];
+      for (const o of opts) {
+        const pre = refund - o.fee, net = Math.max(0, round50(pre));
+        out.variants.push({store: sf.fee, method: o.fee, fx: 0, net,
+          f: base.f.concat([`Cash Japan 手續費 = ${fmt(refund)} × 10% = ${fmt(raw)}，${o.lab}後 ${fmt(o.fee)}`, `${fmt(pre)} 以 50 日圓調整 = ${fmt(net)}`])});
+      }
+      if (COMPANIES[co].cashCap) out.warns.push("JPrefund 機場領現每趟上限 10 萬日圓");
+      if (out.variants.some(v => v.net > 100000)) out.warns.push(`Cash Japan 自助機每次上限領出 10 萬日圓，超過要到${AIRPORTS[s.airport].cjCounter || "有人櫃台"}`);
+    } else if (method === "str") {
+      const R = METHOD_RULES.str;
+      const a = Math.round(b.pretax * R.bp / 10000), c = Math.round(b.tax * R.altTaxBp / 10000);
+      const opts = [{fee: a, f: `Self Tax Refund 手續費 = 未稅 ${fmt(b.pretax)} × 1.1% = ${fmt(a)}`}, {fee: c, f: `Self Tax Refund 手續費（另一說：稅額 11%）= ${fmt(b.tax)} × 11% = ${fmt(c)}`}];
+      for (const o of opts) {
+        const pre = refund - o.fee; let net = Math.floor(pre / 100) * 100; if (net < R.minRefund) net = 0;
+        out.variants.push({store: sf.fee, method: o.fee, fx: 0, net,
+          f: base.f.concat([o.f, `${fmt(pre)} 未滿 100 捨去 = ${fmt(net)}`])});
+      }
+      if (COMPANIES[co].cashCap) out.warns.push("JPrefund 機場領現每趟上限 10 萬日圓");
+    }
+  }
+  return out;
+}
+
+// 一張收據：跨所有情境彙總
+function calcReceipt(r, s) {
+  const b = taxBase(r.amount, r.type, r.rate);
+  b.dayPretax = Number(r.dayTotal) || 0;
+  const res = {b, eligible: b.pretax >= 5000, edge: b.pretax >= 5000 && b.minPretax < 5000, scen: [], lo: null, hi: null, upper: false, unknown: false, blocked: []};
+  if (!(r.amount > 0)) { res.eligible = false; res.empty = true; return res; }
+  const st0 = STORES.find(x => x.id === r.store);
+  if (!r.override && st0 && st0.noTaxFree) { res.noTaxFree = true; res.eligible = false; return res; }
+  if (!res.eligible) { res.lo = res.hi = 0; return res; }
+  const scens = r.override ? [r.override] : STORES.find(x => x.id === r.store).sc;
+  for (const scn of scens) {
+    const av = methodAvail(scn.co, r.method, s.airport);
+    if (!av.ok) { res.blocked.push({label: scn.label, reason: av.reason}); continue; }
+    const o = calcScenario(scn, b, r.method, s);
+    o.label = scn.label; o.status = scn.status; o.co = scn.co;
+    res.scen.push(o);
+    if (o.unknown) { res.unknown = true; continue; }
+    if (o.upper) res.upper = true;
+    for (const v of o.variants) {
+      if (res.lo === null || v.net < res.lo.net) res.lo = v;
+      if (res.hi === null || v.net > res.hi.net) res.hi = v;
+    }
+  }
+  return res;
+}
+
+function lineRange(res, key) {
+  if (!res.lo) return null;
+  let mn = Infinity, mx = -Infinity;
+  for (const o of res.scen) for (const v of o.variants) { mn = Math.min(mn, v[key]); mx = Math.max(mx, v[key]); }
+  return [mn, mx];
+}
+
+
+
+// ===== 測試案例：手算值寫死，程式結果即時計算 =====
+// exp: {lo, hi, upper?, blocked?, eligible?} 手算值
+const TESTS = [
+  {id: 1, name: "未稅 4,999（未達門檻）", r: {store: "matsukiyo", amount: 4999, type: "pretax", rate: 10, method: "card"}, s: {airport: "narita", brand: "mc", issuer: 0},
+    hand: "未稅 4,999 未滿 5,000，不符合免稅，實拿 0", exp: {eligible: false, lo: 0, hi: 0}},
+  {id: 2, name: "未稅剛好 5,000，唐吉訶德，退卡（未填發卡行費率）", r: {store: "donki", amount: 5000, type: "pretax", rate: 10, method: "card"}, s: {airport: "narita", brand: "mc", issuer: null},
+    hand: "稅 500，店家 0，Mastercard 無小額費，發卡行費率未填，實拿最多 500（含稅 5,500 的 9.09%）", exp: {lo: 500, hi: 500, upper: true}},
+  {id: 3, name: "食品 8%，含稅 10,800，鶴羽，成田 Self Tax Refund", r: {store: "tsuruha", amount: 10800, type: "incl", rate: 8, method: "str"}, s: {airport: "narita", brand: "mc", issuer: null},
+    hand: "稅 10,800×8÷108 = 800，未稅 10,000；說法一扣 1.1%×10,000 = 110 → 690 → 捨去 600；說法二扣 800×11% = 88 → 712 → 700", exp: {lo: 600, hi: 700}},
+  {id: 4, name: "固定手續費店家 3COINS，未稅 5,000，退 Visa，發卡行 1.5%", r: {store: "3coins", amount: 5000, type: "pretax", rate: 10, method: "card"}, s: {airport: "narita", brand: "visa", issuer: 1.5},
+    hand: "稅 500，扣定額 320 → 180；180×1.5% = 2.7 → 3；實拿 177（含稅 5,500 的 3.22%）；另提醒 JPrefund 可能扣約 9", exp: {lo: 177, hi: 177}},
+  {id: 5, name: "Cash Japan 下限：唐吉訶德未稅 5,000，成田領現", r: {store: "donki", amount: 5000, type: "pretax", rate: 10, method: "cashjapan"}, s: {airport: "narita", brand: "mc", issuer: null},
+    hand: "退款 500；不套下限扣 50 → 450；套下限 100 → 400；結果 400 至 450", exp: {lo: 400, hi: 450}},
+  {id: 6, name: "Cash Japan 上限：唐吉訶德未稅 100,000，成田領現", r: {store: "donki", amount: 100000, type: "pretax", rate: 10, method: "cashjapan"}, s: {airport: "narita", brand: "mc", issuer: null},
+    hand: "退款 10,000；不套上限扣 1,000 → 9,000；套上限 500 → 9,500；結果 9,000 至 9,500", exp: {lo: 9000, hi: 9500}},
+  {id: 7, name: "Cash Japan 尾數（taxfree.jp 範例）", r: {store: "custom", amount: 10000, type: "pretax", rate: 10, method: "cashjapan", override: {label: "", co: "gb", fee: {k: "taxShare", bp: 200}, status: "使用者自訂", srcs: []}}, s: {airport: "narita", brand: "mc", issuer: null},
+    hand: "稅 1,000，系統費 2% = 20 → 980；扣 98 → 882 → 50 日圓調整進位到 900；套下限扣 100 → 880 → 900", exp: {lo: 900, hi: 900}},
+  {id: 8, name: "Self Tax Refund 尾數（taxfree.jp 範例）", r: {store: "custom", amount: 10000, type: "pretax", rate: 10, method: "str", override: {label: "", co: "jtr", fee: {k: "taxShare", bp: 200}, status: "使用者自訂", srcs: []}}, s: {airport: "narita", brand: "mc", issuer: null},
+    hand: "退款 980，扣 110 → 870 → 捨去到 800", exp: {lo: 800, hi: 800}},
+  {id: 9, name: "羽田的 Global Blue 單（高島屋）領現", r: {store: "takashimaya", amount: 20000, type: "pretax", rate: 10, method: "cashjapan"}, s: {airport: "haneda", brand: "jcb", issuer: null},
+    hand: "羽田沒有 Cash Japan，Self Tax Refund 也不收 Global Blue，不能領現", exp: {blocked: true}},
+  {id: 10, name: "羽田的 Global Blue 單改退 JCB", r: {store: "takashimaya", amount: 20000, type: "pretax", rate: 10, method: "card"}, s: {airport: "haneda", brand: "jcb", issuer: null},
+    hand: "稅 2,000 × 23% = 460 → 1,540；JCB 無 Global Blue 匯兌加成；發卡行未填，最多 1,540（含稅 22,000 的 7.0%）", exp: {lo: 1540, hi: 1540, upper: true}},
+  {id: 11, name: "松屋銀座（含稅價計費）退 Visa 小額費", r: {store: "matsuya", amount: 22000, type: "incl", rate: 10, method: "card"}, s: {airport: "narita", brand: "visa", issuer: 1.5, usd: 150},
+    hand: "稅 2,000；22,000 × 2.15% = 473 → 1,527；未滿 2,000 扣 0.70×150 = 105 → 1,422；×1.5% = 21.33 → 21；實拿 1,401", exp: {lo: 1401, hi: 1401}},
+  {id: 12, name: "三越伊勢丹來源衝突，退 Mastercard，發卡行 0%", r: {store: "isetan", amount: 50000, type: "pretax", rate: 10, method: "card"}, s: {airport: "narita", brand: "mc", issuer: 0},
+    hand: "稅 5,000；1.55% 扣 775 → 4,225，匯兌 2% 扣 85 → 4,140；2.3% 扣 1,150 → 3,850，匯兌 5% 扣 192.5 → 193 → 3,657；結果 3,657 至 4,140", exp: {lo: 3657, hi: 4140}},
+  {id: 13, name: "Harakado PIE VAT 區間（對照官方範例）", r: {store: "harakado", amount: 10000, type: "pretax", rate: 10, method: "card"}, s: {airport: "narita", brand: "mc", issuer: 0},
+    hand: "PIE VAT 官方範例：1.5% 加 0.28% 實拿 822；3.0% 加 0.36% 實拿 664", exp: {lo: 664, hi: 822}},
+  {id: 14, name: "高島屋未稅 100 萬以上分級", r: {store: "takashimaya", amount: 1000000, type: "pretax", rate: 10, method: "card"}, s: {airport: "narita", brand: "jcb", issuer: 0},
+    hand: "稅 100,000 × 21% = 21,000 → 79,000", exp: {lo: 79000, hi: 79000}},
+  {id: 15, name: "PIE VAT 不能領現（SHIBUYA109 選 Cash Japan）", r: {store: "s109", amount: 10000, type: "pretax", rate: 10, method: "cashjapan"}, s: {airport: "narita", brand: "mc", issuer: 0},
+    hand: "PIE VAT 不支援 Cash Japan，應停用", exp: {blocked: true}},
+  {id: 16, name: "查不到費率的店家（KOMEHYO）", r: {store: "komehyo", amount: 100000, type: "pretax", rate: 10, method: "card"}, s: {airport: "narita", brand: "mc", issuer: 0},
+    hand: "店家手續費查不到，應顯示無法試算，不可當作 0", exp: {unknown: true}},
+  {id: 17, name: "含稅 5,499 門檻邊緣提醒", r: {store: "donki", amount: 5499, type: "incl", rate: 10, method: "card"}, s: {airport: "narita", brand: "mc", issuer: 0},
+    hand: "稅 5,499×10÷110 = 499.9 捨去 499，推算未稅 5,000；但店家未稅 4,999 × 1.1 = 5,498.9 進位也是 5,499，應提醒門檻邊緣；試算值 499", exp: {lo: 499, hi: 499, edge: true}},
+  {id: 18, name: "含稅 5,500 不應提醒", r: {store: "donki", amount: 5500, type: "incl", rate: 10, method: "card"}, s: {airport: "narita", brand: "mc", issuer: 0},
+    hand: "未稅 4,999 最多到 5,499，5,500 只能是未稅 5,000，不提醒；實拿 500", exp: {lo: 500, hi: 500, edge: false}},
+  {id: 19, name: "高島屋單張 60 萬、當日合計 120 萬", r: {store: "takashimaya", amount: 600000, type: "pretax", rate: 10, method: "card", dayTotal: 1200000}, s: {airport: "narita", brand: "jcb", issuer: 0},
+    hand: "稅 60,000 × 21% = 12,600 → 47,400（只看單張會誤算 23% = 13,800 → 46,200）", exp: {lo: 47400, hi: 47400}},
+  {id: 20, name: "Cash Japan 上限提醒看實拿：退款 100,500", r: {store: "donki", amount: 1005000, type: "pretax", rate: 10, method: "cashjapan"}, s: {airport: "narita", brand: "mc", issuer: null},
+    hand: "不套上限扣 10,050 → 90,450；套上限扣 500 → 100,000；都沒超過 10 萬，不應提醒", exp: {lo: 90450, hi: 100000, warn: "自助機", warnExpected: false}},
+  {id: 21, name: "Cash Japan 上限提醒看實拿：退款 105,000", r: {store: "donki", amount: 1050000, type: "pretax", rate: 10, method: "cashjapan"}, s: {airport: "narita", brand: "mc", issuer: null},
+    hand: "不套上限 → 94,500；套上限扣 500 → 104,500，超過 10 萬，應提醒", exp: {lo: 94500, hi: 104500, warn: "自助機", warnExpected: true}},
+  {id: 22, name: "關西沒有 Self Tax Refund（鶴羽選 Self Tax Refund）", r: {store: "tsuruha", amount: 10000, type: "pretax", rate: 10, method: "str"}, s: {airport: "kix", brand: "mc", issuer: 0},
+    hand: "Self Tax Refund 據點只有羽田、成田、那霸，關西應停用", exp: {blocked: true}},
+  {id: 23, name: "關西 Cash Japan：唐吉訶德未稅 5,000", r: {store: "donki", amount: 5000, type: "pretax", rate: 10, method: "cashjapan"}, s: {airport: "kix", brand: "mc", issuer: null},
+    hand: "同成田：退款 500，扣 50 或 100，結果 400 至 450", exp: {lo: 400, hi: 450}},
+  {id: 24, name: "阪急未稅 50,000，退 JCB", r: {store: "hankyu", amount: 50000, type: "pretax", rate: 10, method: "card"}, s: {airport: "kix", brand: "jcb", issuer: 0},
+    hand: "稅 5,000；未稅 2.3% = 1,150 → 3,850；JCB 無匯兌加成", exp: {lo: 3850, hi: 3850}},
+  {id: 25, name: "阪急單張 500,000、當日合計 1,500,000", r: {store: "hankyu", amount: 500000, type: "pretax", rate: 10, method: "card", dayTotal: 1500000}, s: {airport: "kix", brand: "jcb", issuer: 0},
+    hand: "當日 150 萬落在 100 萬至 300 萬：2.1% × 500,000 = 10,500；稅 50,000 → 39,500", exp: {lo: 39500, hi: 39500}},
+  {id: 26, name: "關西 Cash Japan 上限提醒指向 T1 櫃台", r: {store: "donki", amount: 1050000, type: "pretax", rate: 10, method: "cashjapan"}, s: {airport: "kix", brand: "mc", issuer: null},
+    hand: "套上限後實拿 104,500 超過 10 萬，應提醒到關西 T1 有人櫃台", exp: {lo: 94500, hi: 104500, warn: "關西 T1", warnExpected: true}},
+  {id: 27, name: "已知退稅公司但手續費未知（RRL，Global Blue）", r: {store: "rrl", amount: 30000, type: "pretax", rate: 10, method: "card"}, s: {airport: "narita", brand: "mc", issuer: 0},
+    hand: "知道是 Global Blue，但手續費未知，應顯示無法試算，不可當作 0", exp: {unknown: true}},
+  {id: 28, name: "潮牌改用手動費率（例：J-TaxRefund 未稅 1.5%）", r: {store: "noah", amount: 30000, type: "pretax", rate: 10, method: "card", override: {label: "", co: "jtr", fee: {k: "pretax", bp: 150}, status: "使用者自訂", srcs: []}}, s: {airport: "narita", brand: "mc", issuer: 0},
+    hand: "稅 3,000；30,000 × 1.5% = 450 → 2,550", exp: {lo: 2550, hi: 2550}},
+  {id: 29, name: "Supreme 路面店不提供免稅", r: {store: "supreme", amount: 30000, type: "pretax", rate: 10, method: "card"}, s: {airport: "narita", brand: "mc", issuer: 0},
+    hand: "使用者提供：路面店不免稅，應提示改到百貨或選品店購買", exp: {noTaxFree: true}},
+  {id: 30, name: "NEIGHBORHOOD 路面店不提供免稅", r: {store: "neighborhood", amount: 20000, type: "pretax", rate: 10, method: "card"}, s: {airport: "narita", brand: "mc", issuer: 0},
+    hand: "使用者提供：路面店不免稅", exp: {noTaxFree: true}},
+  {id: 31, name: "Buffer（Smaregi）選 Cash Japan 領現", r: {store: "buffer", amount: 20000, type: "pretax", rate: 10, method: "cashjapan"}, s: {airport: "narita", brand: "mc", issuer: 0},
+    hand: "Cash Japan 只收 Global Blue、J-TaxRefund、JPrefund，Smaregi 不能領現，應停用", exp: {blocked: true}},
+  {id: 32, name: "BicCamera 未稅 10,000 退 Mastercard", r: {store: "bic", amount: 10000, type: "pretax", rate: 10, method: "card"}, s: {airport: "narita", brand: "mc", issuer: 0},
+    hand: "稅 1,000；手續費 0；實拿 1,000", exp: {lo: 1000, hi: 1000}},
+  {id: 33, name: "KOMEHYO（JPrefund，手續費未知）", r: {store: "komehyo", amount: 100000, type: "pretax", rate: 10, method: "card"}, s: {airport: "narita", brand: "mc", issuer: 0},
+    hand: "已知退稅公司但手續費查不到，應顯示無法試算", exp: {unknown: true}}
+];
+
+function runTest(t) {
+  const res = calcReceipt(t.r, t.s);
+  let got, pass;
+  if (t.exp.blocked) { got = res.scen.length === 0 && res.blocked.length > 0 ? "已停用：" + res.blocked.map(x => x.reason).join("；") : "未停用"; pass = res.scen.length === 0 && res.blocked.length > 0; }
+  else if (t.exp.noTaxFree) { got = res.noTaxFree ? "顯示不提供免稅" : "未顯示"; pass = !!res.noTaxFree; }
+  else if (t.exp.unknown) { got = res.unknown && !res.lo ? "顯示無法試算" : "有數字"; pass = res.unknown && !res.lo; }
+  else if (t.exp.eligible === false) { got = res.eligible ? "符合" : "未達門檻，實拿 0"; pass = !res.eligible && res.lo === 0; }
+  else {
+    const lo = res.lo.net, hi = res.hi.net;
+    got = (lo === hi ? fmt(lo) : fmt(lo) + " 至 " + fmt(hi)) + (res.upper ? "（最多）" : "");
+    pass = lo === t.exp.lo && hi === t.exp.hi && (!!t.exp.upper === !!res.upper);
+    if ("edge" in t.exp) { got += res.edge ? "，有門檻邊緣提醒" : "，無門檻邊緣提醒"; pass = pass && res.edge === t.exp.edge; }
+    if (t.exp.warn) { const has = res.scen.some(o => o.warns.some(w => w.includes(t.exp.warn))); got += has ? "，有上限提醒" : "，無上限提醒"; pass = pass && has === t.exp.warnExpected; }
+  }
+  return {got, pass};
+}
+
+
+
+// ===== 介面 =====
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const stClass = st => ({[ST.OFF]: "st-off", [ST.TWO]: "st-two", [ST.ONE]: "st-one", [ST.NONE]: "st-none", [ST.USER]: "st-user", [ST.USERINFO]: "st-user"}[st] || "");
+const badge = st => `<span class="badge ${stClass(st)}">${esc(st)}</span>`;
+const srcLinks = keys => keys.length ? keys.map(k => `<a href="${SRC[k].u}" target="_blank" rel="noopener">${esc(SRC[k].n)}</a>`).join("、") : "無";
+const feeText = m => ({
+  pretax: () => m.bp === 0 ? "0%" : `未稅價 ${pctStr(m.bp)}`,
+  range: () => `未稅價 ${pctStr(m.lo)} 至 ${pctStr(m.hi)}`,
+  taxShare: () => `消費稅額的 ${pctStr(m.bp)}`,
+  taxTier: () => "消費稅額的 23%（未稅 100 萬以上 21%）",
+  tierPretax: () => "未稅價 " + m.tiers.map(([min, bp]) => (min ? fmt(min) + " 以上 " : "") + pctStr(bp)).join("、"),
+  incl: () => `含稅價 ${pctStr(m.bp)}`,
+  fixed: () => `每張收據 ${fmt(m.yen)} 日圓`,
+  none: () => "路面店不提供免稅",
+  unknown: () => "查不到"
+}[m.k])();
+const TIER_KINDS = ["taxTier", "tierPretax"];
+const METHOD_NAMES = {card: "信用卡或其他非現金", cashjapan: "現金：Cash Japan", str: "現金：Self Tax Refund"};
+
+// ---- 狀態 ----
+const DEFAULT_SETTINGS = {airport: "narita", region: "all", brand: "visa", issuer: "", usd: "", twd: ""};
+let state = {settings: {...DEFAULT_SETTINGS}, receipts: []};
+function newReceipt() { return {store: "matsukiyo", amount: "", type: "incl", rate: 10, method: "card", useCustom: false, cCo: "jtr", cKind: "pretax", cVal: "", dayTotal: ""}; }
+function save() { try { localStorage.setItem("taxfree-tokyo", JSON.stringify(state)); } catch (e) {} }
+function load() { try { const s = JSON.parse(localStorage.getItem("taxfree-tokyo")); if (s && s.receipts) state = s; } catch (e) {} state.settings = {...DEFAULT_SETTINGS, ...(state.settings || {})}; if (!state.receipts.length) state.receipts.push(newReceipt()); }
+
+function settingsObj() {
+  const s = state.settings;
+  return {airport: s.airport, brand: s.brand, issuer: s.issuer === "" ? null : Number(s.issuer), usd: s.usd === "" ? null : Number(s.usd)};
+}
+function overrideOf(r) {
+  if (!r.useCustom && r.store !== "custom") return null;
+  if (!r.useCustom) return null;
+  if (r.cVal === "" || isNaN(Number(r.cVal))) return {label: "", co: r.cCo, fee: {k: "unknown"}, status: ST.USER, srcs: []};
+  const v = Number(r.cVal);
+  const fee = r.cKind === "fixed" ? {k: "fixed", yen: Math.round(v)} : {k: r.cKind, bp: Math.round(v * 100)};
+  return {label: "", co: r.cCo, fee, status: ST.USER, srcs: []};
+}
+function toCalc(r) { return {store: r.store, amount: Number(r.amount), type: r.type, rate: Number(r.rate), method: r.method, dayTotal: r.dayTotal || "", override: overrideOf(r)}; }
+
+// ---- 收據表單 ----
+function storeOptions(sel) {
+  const reg = state.settings.region || "all";
+  const list = STORES.filter(s => s.id === sel || reg === "all" || s.region === "all" || s.region === reg);
+  const cats = [...new Set(list.map(s => s.cat))];
+  return cats.map(c => `<optgroup label="${esc(c)}">` + list.filter(s => s.cat === c).map(s => `<option value="${s.id}" ${s.id === sel ? "selected" : ""}>${esc(s.name)}</option>`).join("") + "</optgroup>").join("");
+}
+function availFor(r, method) {
+  const scens = overrideOf(r) ? [overrideOf(r)] : STORES.find(x => x.id === r.store).sc;
+  const res = scens.map(sc => ({sc, av: methodAvail(sc.co, method, state.settings.airport)}));
+  const ok = res.filter(x => x.av.ok).length;
+  return {all: ok === res.length, none: ok === 0, reasons: [...new Set(res.filter(x => !x.av.ok).map(x => (x.sc.label ? x.sc.label + "：" : "") + x.av.reason))]};
+}
+
+function receiptHTML(r, i) {
+  const st = STORES.find(x => x.id === r.store);
+  const methods = ["card", "cashjapan", "str"].map(m => ({m, a: availFor(r, m)}));
+  const mNotes = methods.filter(x => x.a.reasons.length).map(x => `<li><b>${METHOD_NAMES[x.m]}</b>${x.a.none ? "（已停用）" : "（部分情境不可用）"}：${esc(x.a.reasons.join("；"))}</li>`).join("");
+  const info = st.sc.map(sc => `<div class="scline">${sc.label ? `<b>${esc(sc.label)}</b> ` : ""}${esc(COMPANIES[sc.co].name)}｜${esc(feeText(sc.fee))} ${badge(sc.status)}${sc.note ? `<div class="note">${esc(sc.note)}</div>` : ""}<div class="src">來源：${srcLinks(sc.srcs)}</div>${REG[sc.co] ? `<div class="src">登錄：${linkList(REG[sc.co].links)}</div>` : ""}</div>`).join("");
+  return `<div class="card receipt" data-i="${i}">
+    <div class="rhead"><h3>收據 ${i + 1}</h3>${state.receipts.length > 1 ? `<button class="ghost del" data-act="del">刪除</button>` : ""}</div>
+    <label>店家<select data-k="store">${storeOptions(r.store)}</select></label>
+    <div class="storeinfo">${info}</div>
+    <div class="row2">
+      <label>金額（日圓）<input data-k="amount" type="number" inputmode="numeric" min="0" value="${esc(r.amount)}" placeholder="例如 11000"></label>
+      <label>金額是<select data-k="type"><option value="incl" ${r.type === "incl" ? "selected" : ""}>含稅價</option><option value="pretax" ${r.type === "pretax" ? "selected" : ""}>未稅價</option></select></label>
+    </div>
+    <div class="row2">
+      <label>稅率<select data-k="rate"><option value="10" ${r.rate == 10 ? "selected" : ""}>10%（一般商品、茶具）</option><option value="8" ${r.rate == 8 ? "selected" : ""}>8%（食品、茶葉、咖啡豆）</option></select></label>
+      <label>退款方式<select data-k="method">${methods.map(x => `<option value="${x.m}" ${x.m === r.method ? "selected" : ""} ${x.a.none ? "disabled" : ""}>${METHOD_NAMES[x.m]}${x.a.none ? "（不可用）" : ""}</option>`).join("")}</select></label>
+    </div>
+    ${mNotes ? `<ul class="mnotes">${mNotes}</ul>` : ""}
+    ${!r.useCustom && st.sc.some(x => TIER_KINDS.includes(x.fee.k)) ? `<label>同日在此店的未稅合計（選填，多張收據時填）<input data-k="dayTotal" type="number" inputmode="numeric" min="0" value="${esc(r.dayTotal || "")}" placeholder="例如 1200000，達 100 萬以上手續費會降低"></label>` : ""}
+    <details class="custom" ${r.useCustom || r.store === "custom" ? "open" : ""}><summary>手動修改費率</summary>
+      <label class="chk"><input type="checkbox" data-k="useCustom" ${r.useCustom ? "checked" : ""}> 使用自訂費率（取代上方資料）</label>
+      <div class="row3">
+        <label>退稅公司<select data-k="cCo">${Object.keys(COMPANIES).map(k => `<option value="${k}" ${k === r.cCo ? "selected" : ""}>${esc(COMPANIES[k].name)}</option>`).join("")}</select></label>
+        <label>計費方式<select data-k="cKind"><option value="pretax" ${r.cKind === "pretax" ? "selected" : ""}>未稅價 %</option><option value="taxShare" ${r.cKind === "taxShare" ? "selected" : ""}>消費稅額 %</option><option value="incl" ${r.cKind === "incl" ? "selected" : ""}>含稅價 %</option><option value="fixed" ${r.cKind === "fixed" ? "selected" : ""}>每張定額（日圓）</option></select></label>
+        <label>數值<input data-k="cVal" type="number" step="0.01" min="0" value="${esc(r.cVal)}" placeholder="例如 1.5"></label>
+      </div>
+    </details>
+    <div class="result" id="res${i}"></div>
+  </div>`;
+}
+
+function rng(a, b) { return a === b ? fmt(a) : `${fmt(a)} 至 ${fmt(b)}`; }
+function twdRate() { const v = Number(state.settings.twd); return state.settings.twd !== "" && v > 0 ? v : null; }
+function twdTxt(a, b) { const t = twdRate(); return t ? `<small>約台幣 ${rng(a * t, b * t)} 元（1 日圓 = ${t} 台幣）</small>` : ""; }
+function resultHTML(r, res) {
+  if (res.empty) return `<p class="muted">輸入金額後顯示結果。</p>`;
+  const b = res.b;
+  const head = `<div class="kv"><span>未稅價</span><b>${fmt(b.pretax)}</b></div><div class="kv"><span>消費稅</span><b>${fmt(b.tax)}</b></div><div class="f">${esc(b.f)}</div>`;
+  if (res.noTaxFree) return head + `<div class="alert bad">這家店的路面門市不提供免稅，買了也不能退稅。要退稅請到有專櫃的百貨或選品店購買，並在上方改選那家店。</div>`;
+  if (!res.eligible) return head + `<div class="alert bad">未稅 ${fmt(b.pretax)} 未滿 5,000 日圓，不符合退稅門檻，實拿 0。同店同日的收據可合計，請合併成一張輸入。</div>`;
+  if (!res.scen.length) return head + `<div class="alert bad">這個退款方式不能用：${esc(res.blocked.map(x => (x.label ? x.label + "：" : "") + x.reason).join("；"))}</div>`;
+  if (!res.lo) return head + `<div class="alert bad">無法試算：店家手續費查不到。請在店內確認後，用「手動修改費率」輸入。</div>`;
+  const sf = lineRange(res, "store"), mf = lineRange(res, "method"), fx = lineRange(res, "fx");
+  const isCard = r.method === "card";
+  const fxTxt = isCard ? (state.settings.issuer === "" ? rng(fx[0], fx[1]) + "（發卡行費率未填，未計入）" : rng(fx[0], fx[1])) : "0（日圓現金）";
+  const pLo = (res.lo.net / b.incl * 100).toFixed(2), pHi = (res.hi.net / b.incl * 100).toFixed(2);
+  const warns = [...new Set(res.scen.flatMap(o => o.warns))];
+  const blocked = res.blocked.length ? `<div class="alert warn">部分情境不能用這個退款方式：${esc(res.blocked.map(x => (x.label ? x.label + "：" : "") + x.reason).join("；"))}</div>` : "";
+  const unk = res.unknown ? `<div class="alert warn">部分情境查不到手續費，未納入區間。</div>` : "";
+  const forms = res.scen.filter(o => o.variants.length).map(o => {
+    const lo = o.variants.reduce((a, v) => v.net < a.net ? v : a), hi = o.variants.reduce((a, v) => v.net > a.net ? v : a);
+    const block = (t, v) => `<div class="fb"><b>${t}</b>${v.f.map(x => `<div>${esc(x)}</div>`).join("")}</div>`;
+    return `<div class="fs">${o.label ? `<b>${esc(o.label)}</b>（${esc(COMPANIES[o.co].name)}）` : esc(COMPANIES[o.co].name)} ${badge(o.status)}${lo === hi ? block("計算式", lo) : block("最少", lo) + block("最多", hi)}</div>`;
+  }).join("");
+  return head + `
+    <div class="kv"><span>店家手續費</span><b>${rng(sf[0], sf[1])}</b></div>
+    <div class="kv"><span>退款方式手續費</span><b>${rng(mf[0], mf[1])}</b></div>
+    <div class="kv"><span>匯兌費</span><b>${fxTxt}</b></div>
+    <div class="net"><span>最後實拿</span><b>${res.upper ? "最多 " : ""}${rng(res.lo.net, res.hi.net)} 日圓</b>${twdTxt(res.lo.net, res.hi.net)}<small>占含稅價 ${pLo === pHi ? pLo : pLo + "% 至 " + pHi}%</small></div>
+    ${res.edge ? `<div class="alert warn">含稅 ${fmt(b.incl)} 推算的未稅價剛好在門檻邊緣：店家原始未稅價可能是 ${fmt(b.minPretax)}，未滿 5,000 就不能退。請看收據上的未稅金額。</div>` : ""}${blocked}${unk}${warns.length ? `<ul class="warns">${warns.map(w => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}
+    <details><summary>顯示計算式</summary>${forms}</details>`;
+}
+
+const SHORT = {card: "退卡", cashjapan: "Cash Japan 領現", str: "Self Tax Refund 領現"};
+function cmpHTML(r, s) {
+  const base = toCalc(r), ap = AIRPORTS[s.airport], rows = [], cashOk = [];
+  let partial = false;
+  for (const m of ["card", "cashjapan", "str"]) {
+    if (m !== "card" && !ap.systems[m]) continue;
+    const res = calcReceipt({...base, method: m}, s);
+    if (res.empty || res.noTaxFree || !res.eligible) return "";
+    if (!res.scen.length) { rows.push({m, txt: "不能用"}); continue; }
+    if (m !== "card") { cashOk.push(m); if (res.blocked.length) partial = true; }
+    if (!res.lo) { rows.push({m, txt: "手續費查不到"}); continue; }
+    rows.push({m, lo: res.lo.net, hi: res.hi.net, upper: res.upper});
+  }
+  const tag = cashOk.length
+    ? `<div class="cashtag yes">可在${ap.name}領現金：${cashOk.map(m => (m === "cashjapan" ? "Cash Japan" : "Self Tax Refund") + "（" + ap.where[m] + "）").join("、")}${partial ? "；退稅公司說法不一，部分說法不能領" : ""}</div>`
+    : `<div class="cashtag no">只能退卡：這張收據在${ap.name}不能領現金</div>`;
+  const num = rows.filter(x => "lo" in x);
+  let best = null;
+  if (num.length > 1) { const mid = x => (x.lo + x.hi) / 2; best = num.reduce((a, x) => mid(x) > mid(a) ? x : a); if (num.filter(x => mid(x) === mid(best)).length > 1) best = null; }
+  const tbl = rows.map(x => `<tr class="${x === best ? "best" : ""}"><td>${SHORT[x.m]}${x === best ? "（較多）" : ""}</td><td class="r">${"lo" in x ? (x.upper ? "最多 " : "") + rng(x.lo, x.hi) + " 日圓" : x.txt}</td></tr>`).join("");
+  const note = rows.some(x => x.m === "card" && x.upper) ? `<p class="f">退卡未扣發卡行海外手續費（未填），實際會再少一點。</p>` : "";
+  return tag + `<table class="cmp">${tbl}</table>` + note;
+}
+
+function renderCalc() {
+  $("#receipts").innerHTML = state.receipts.map(receiptHTML).join("");
+  updateResults();
+}
+function updateResults() {
+  const s = settingsObj();
+  let tlo = 0, thi = 0, n = 0, skip = 0, upper = false, incl = 0;
+  state.receipts.forEach((r, i) => {
+    const res = calcReceipt(toCalc(r), s);
+    $("#res" + i).innerHTML = cmpHTML(r, s) + resultHTML(r, res);
+    if (res.empty) return;
+    if (res.noTaxFree) { skip++; return; }
+    if (!res.eligible) { n++; incl += res.b.incl; return; }
+    if (!res.lo) { skip++; return; }
+    tlo += res.lo.net; thi += res.hi.net; n++; incl += res.b.incl; if (res.upper) upper = true;
+  });
+  const takaWarn = STORES.filter(st => st.sc.some(x => TIER_KINDS.includes(x.fee.k))).map(st => {
+    const rs = state.receipts.filter(r => r.store === st.id && !r.useCustom && Number(r.amount) > 0);
+    const sum = rs.reduce((a, r) => a + taxBase(Number(r.amount), r.type, Number(r.rate)).pretax, 0);
+    return rs.length > 1 && sum >= 1000000 && rs.some(r => !(Number(r.dayTotal) >= 1000000)) ? `<div class="alert warn">${esc(st.name)} 收據未稅合計 ${fmt(sum)}：如果是同一天買的，請在各張收據填「同日在此店的未稅合計」，手續費會降低。</div>` : "";
+  }).join("");
+  $("#total").innerHTML = takaWarn + (n || skip ? `<div class="net big"><span>合計實拿（${n} 張可試算）</span><b>${upper ? "最多 " : ""}${rng(tlo, thi)} 日圓</b>${twdTxt(tlo, thi)}${incl ? `<small>占含稅合計 ${fmt(incl)} 的 ${(tlo / incl * 100).toFixed(2)}%${tlo !== thi ? " 至 " + (thi / incl * 100).toFixed(2) + "%" : ""}</small>` : ""}</div>${skip ? `<div class="alert warn">${skip} 張無法試算或不能用所選退款方式，未計入合計。</div>` : ""}${upper ? `<div class="alert warn">「最多」表示有查不到或未填的費用（例如發卡行海外手續費），實際可能更少。</div>` : ""}` : "");
+  renderSummary(tlo, thi, n, incl, upper);
+  save();
+}
+
+function pickMethod(r) { for (const m of [r.method, "card", "cashjapan", "str"]) { if (!availFor(r, m).none) { r.method = m; break; } } }
+function bindCalc() {
+  const set = state.settings;
+  ["airport", "region", "brand", "issuer", "usd", "twd"].forEach(k => { const el = $("#s-" + k); el.value = set[k]; el.addEventListener("input", () => { set[k] = el.value; if (k === "airport") { state.receipts.forEach(pickMethod); renderCalc(); } else if (k === "region") renderCalc(); else updateResults(); }); });
+  $("#receipts").addEventListener("input", e => {
+    const card = e.target.closest(".receipt"); if (!card) return;
+    const r = state.receipts[card.dataset.i], k = e.target.dataset.k; if (!k) return;
+    r[k] = e.target.type === "checkbox" ? e.target.checked : e.target.value;
+    if (["store", "useCustom", "cCo"].includes(k)) {
+      if (k === "store" && r.store === "custom") r.useCustom = true;
+      pickMethod(r);
+      renderCalc();
+    } else updateResults();
+  });
+  $("#receipts").addEventListener("click", e => {
+    if (e.target.dataset.act === "del") { state.receipts.splice(e.target.closest(".receipt").dataset.i, 1); renderCalc(); }
+  });
+  $("#add").addEventListener("click", () => { state.receipts.push(newReceipt()); renderCalc(); });
+  $("#reset").addEventListener("click", () => { state.receipts = [newReceipt()]; renderCalc(); });
+}
+
+// ---- 其他分頁 ----
+function cashByAirport(co) {
+  return Object.keys(AIRPORTS).map(a => {
+    const ok = ["cashjapan", "str"].filter(m => methodAvail(co, m, a).ok).map(m => m === "cashjapan" ? "Cash Japan" : "Self Tax Refund");
+    return `${AIRPORTS[a].name}：${ok.length ? ok.join("、") : "不可"}`;
+  }).join("；");
+}
+function renderCompanies() {
+  $("#companies").innerHTML = `<div class="card"><b>原則：每一家退稅公司都要分別登錄。</b><p class="muted" style="margin:4px 0 0">日本國稅廳的旅客傳單寫明各店可能用不同退稅公司，每一家都要各自註冊，而且不是每家都能領現。例外是 Smaregi 用連動信用卡全額付款、以及 Global Blue 在店內已登記卡片的情況。建議購物當晚在飯店用 Wi-Fi 一次登錄完，不要等到機場。請只從收據上的 QR code 或下方官方連結進入，網路上有冒名網站。</p><div class="src">來源：${srcLinks(["ntaLeaf"])}</div></div>` + COMPANY_INFO.map(c => {
+    const shops = STORES.filter(s => s.sc.some(x => x.co === c.co)).map(s => s.name).join("、");
+    return `<div class="card"><h3>${esc(COMPANIES[c.co].name)}</h3>
+      ${REG[c.co] ? `<div class="storeinfo"><b>要先註冊嗎？</b>${esc(REG[c.co].need)}<div style="margin-top:4px"><b>官方連結：</b>${linkList(REG[c.co].links)}</div>${REG[c.co].warn ? `<div class="note">${esc(REG[c.co].warn)}</div>` : ""}<div class="src">來源：${srcLinks(REG[c.co].src)}</div></div>` : ""}
+      <dl><dt>合作店家（本表）</dt><dd>${esc(shops)}</dd><dt>退款方式</dt><dd>${esc(c.methods)}</dd><dt>各機場能否領現</dt><dd>${esc(cashByAirport(c.co))}</dd><dt>登錄期限</dt><dd>${esc(c.deadline)}</dd><dt>手續費</dt><dd>${esc(c.fee)}</dd></dl>
+      <div class="src">來源：${srcLinks(c.srcs)}</div></div>`;
+  }).join("") + `<div class="card"><h3>其他業者</h3><p>Ocean、Planet、日本免稅、Smaregi 等也有店家使用，費率資料很少。遇到時請看收據或店內告示，再用「手動修改費率」試算。</p></div>`;
+}
+function renderTable() {
+  const rows1 = RULE_ROWS.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${srcLinks(r[4])}</td><td>${[...new Set(r[4].map(k => SRC[k].t))].join("、") || "無"}</td><td>${CHECKED}</td><td>${badge(r[5])}</td></tr>`).join("");
+  const rows2 = STORES.filter(s => s.id !== "custom").flatMap(s => s.sc.map(sc => `<tr><td>${esc(s.name)}${sc.label ? "（" + esc(sc.label) + "）" : ""}</td><td>${esc(COMPANIES[sc.co].name)}</td><td>${esc(feeText(sc.fee))}${sc.note ? `<div class="note">${esc(sc.note)}</div>` : ""}</td><td>${srcLinks(sc.srcs)}</td><td>${[...new Set(sc.srcs.map(k => SRC[k].t))].join("、") || "無"}</td><td>${CHECKED}</td><td>${badge(sc.status)}</td></tr>`)).join("");
+  $("#ratetable").innerHTML = `<h3>制度、領現系統、退稅公司</h3><div class="tw"><table><thead><tr><th>項目</th><th>數值</th><th>計算基準</th><th>上下限與尾數</th><th>來源</th><th>來源類型</th><th>查閱日期</th><th>狀態</th></tr></thead><tbody>${rows1}</tbody></table></div>
+    <h3>店家</h3><div class="tw"><table><thead><tr><th>店家</th><th>退稅公司</th><th>店家手續費</th><th>來源</th><th>來源類型</th><th>查閱日期</th><th>狀態</th></tr></thead><tbody>${rows2}</tbody></table></div>`;
+}
+function renderUncertain() { $("#uncertain").innerHTML = `<ul class="ulist">${UNCERTAIN.map(u => `<li>${esc(u)}</li>`).join("")}</ul>`; }
+function renderTests() {
+  let ok = 0;
+  const rows = TESTS.map(t => { const r = runTest(t); if (r.pass) ok++; return `<tr><td>${t.id}</td><td>${esc(t.name)}</td><td>${esc(t.hand)}</td><td>${esc(r.got)}</td><td class="${r.pass ? "pass" : "fail"}">${r.pass ? "一致" : "不一致"}</td></tr>`; }).join("");
+  $("#tests").innerHTML = `<p><b>${ok} / ${TESTS.length}</b> 個案例的程式結果與手算一致。每次開啟頁面都會重新計算。</p><div class="tw"><table><thead><tr><th>#</th><th>案例</th><th>手算值</th><th>程式結果</th><th>比對</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <h3>來源重新核對（2026-12-10）</h3><p class="muted">重新開啟每個來源網址，確認數字真的出現在該頁。</p>
+    <div class="tw"><table><thead><tr><th>來源</th><th>結果</th></tr></thead><tbody>${Object.keys(SRC).map(k => `<tr><td><a href="${SRC[k].u}" target="_blank" rel="noopener">${esc(SRC[k].n)}</a></td><td class="${SRC_FAIL[k] ? "fail" : (SRC_OK.includes(k) ? "pass" : "")}">${SRC_FAIL[k] ? esc(SRC_FAIL[k]) : (SRC_OK.includes(k) ? "數字有出現在頁面上" : "未重新核對")}</td></tr>`).join("")}</tbody></table></div>`;
+}
+
+const ROUTES = {home: "home", calc: "calc", narita: "guide", kix: "kix", companies: "co", rates: "data", unsure: "unc", checks: "test"};
+function route() {
+  const h = (location.hash || "#home").slice(1), key = ROUTES[h] ? h : "home", id = ROUTES[key];
+  document.querySelectorAll("main > section").forEach(s => s.hidden = s.id !== id);
+  document.querySelectorAll(".nav a").forEach(a => { const on = a.getAttribute("href") === "#" + key; a.classList.toggle("on", on); if (on) { a.setAttribute("aria-current", "page"); try { a.scrollIntoView({block: "nearest", inline: "center"}); } catch (e) {} } else a.removeAttribute("aria-current"); });
+  document.body.className = "v-" + key;
+  window.scrollTo(0, 0);
+}
+function tabs() { window.addEventListener("hashchange", route); route(); }
+
+// 首頁退稅預估單與試算底部列
+function renderSummary(tlo, thi, n, incl, upper) {
+  const set = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
+  const yen = (a, b) => "¥" + (a === b ? fmt(a) : fmt(a) + " 至 " + fmt(b));
+  set("sl-n", n + " 張"); set("sl-incl", "¥" + fmt(incl)); set("sl-ap", AIRPORTS[state.settings.airport].name);
+  set("sl-net", (upper ? "最多 " : "") + yen(tlo, thi));
+  const t = twdRate(); set("sl-twd", t && thi ? "約台幣 " + (tlo === thi ? fmt(tlo * t) : fmt(tlo * t) + " 至 " + fmt(thi * t)) + " 元" : "");
+  set("sl-go", n ? "查看或修改收據" : "新增第一張收據");
+  set("dk-v", (upper ? "最多 " : "") + yen(tlo, thi)); set("dk-r", n + " 張收據");
+  const d = document.getElementById("dock"); if (d) d.classList.toggle("has", n > 0);
+}
+
+// 出發前檢查清單
+const CHECKS = ["每張收據都已在對應的退稅公司登錄", "J-TaxRefund、JPrefund 要領現的，登錄時已選機場現金", "免稅品都放在隨身或還沒託運的行李，拿得出來", "藥妝、茶葉、食品沒有拆開使用", "購買隔天算起第 90 天前出境", "到機場先刷護照做稅關確認，綠燈才託運", "試算頁已填發卡行海外手續費與匯率"];
+function renderChecks() {
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem("taxfree-checks") || "{}"); } catch (e) {}
+  const ul = document.getElementById("checklist");
+  ul.innerHTML = CHECKS.map((c, i) => `<li><label><input type="checkbox" id="ck${i}" ${saved[i] ? "checked" : ""}><span>${esc(c)}</span></label></li>`).join("");
+  ul.addEventListener("change", e => { const m = e.target.id.match(/^ck(\d+)$/); if (!m) return; saved[m[1]] = e.target.checked; try { localStorage.setItem("taxfree-checks", JSON.stringify(saved)); } catch (er) {} });
+}
+
+// 離線：只有放在一般網站空間時才會啟用
+function setupOffline() {
+  const box = document.getElementById("offl");
+  try {
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+      navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).then(() => {
+        box.className = "offl y"; box.textContent = "這個網址已可離線使用：加到手機主畫面後，沒網路也能打開。";
+      }).catch(() => {});
+    }
+  } catch (e) {}
+}
+
+load(); renderChecks(); tabs(); setupOffline(); bindCalc(); renderCalc(); renderCompanies(); renderTable(); renderUncertain(); renderTests();
+
+
+</script>
+</body>
+</html>
