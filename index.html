@@ -45,7 +45,8 @@ a{color:var(--ind)}
 <header class="top"><div class="top-in">
   <a class="brand" href="#home"><span class="hanko">税</span>日本退稅小幫手</a>
   <nav class="nav" aria-label="主選單">
-    <a href="#home">首頁</a><a href="#calc">試算</a><a href="#narita">成田</a><a href="#kix">關西</a><a href="#companies">退稅公司</a><a href="#rates">費率資料</a><a href="#unsure">仍不確定</a><a href="#checks">驗證</a>
+    <a href="#home">首頁</a><a href="#calc">試算</a><a href="#narita">成田</a><a href="#kix">關西</a><a href="#companies">退稅公司</a><a href="#rates">費率資料</a>
+    <!-- 「仍不確定」(#unsure) 與「驗證」(#checks) 不放在選單，維護時直接輸入網址開啟 -->
   </nav>
 </div></header>
 
@@ -211,14 +212,14 @@ body.v-calc .dock.has{display:block}
     <h3>出發設定</h3>
     <div class="row2">
       <label>出境機場<select id="s-airport"><option value="narita">成田機場</option><option value="haneda">羽田機場</option><option value="kix">關西機場</option></select></label>
-      <label>退款用的卡<select id="s-brand"><option value="visa">Visa</option><option value="mc">Mastercard</option><option value="jcb">JCB</option><option value="other">其他</option></select></label>
+      <label>退款用的卡<select id="s-brand"><option value="visa">Visa</option><option value="mc">Mastercard</option><option value="jcb">JCB</option><option value="amex">American Express</option><option value="other">其他</option></select></label>
     </div>
     <label>購物地區（只影響店家清單）<select id="s-region"><option value="all">全部</option><option value="tokyo">東京</option><option value="kansai">京都、大阪</option></select></label>
     <div class="row2">
       <label>發卡行海外手續費 %<input id="s-issuer" type="number" step="0.01" min="0" placeholder="查不到，請填你的卡"></label>
       <label>1 美元等於幾日圓（選填）<input id="s-usd" type="number" step="0.01" min="0" placeholder="例如 150"></label>
     </div>
-    <p class="muted">美元匯率只用於 J-TaxRefund 退 Visa 且退款未滿 2,000 日圓時的 0.70 美元小額費，其他情況不用填。</p>
+    <p class="muted">美元匯率只用於 J-TaxRefund 退 Visa 且退款未滿 2,000 日圓時的 0.70 美元小額費，其他情況不用填。台灣美國運通發行的卡，官方費率表寫國外交易每筆加 2%，但沒寫退款入帳是否也收，填 2 會得到較保守的結果。</p>
     <label>1 日圓等於幾台幣（選填）<input id="s-twd" type="number" step="0.0001" min="0" placeholder="例如 0.21，填了會顯示約略台幣"></label>
     <p class="muted">沒填的費率不會當成 0，結果會標示「最多」。台幣金額只是用你填的匯率換算，不含入帳時的匯差。</p>
   </div>
@@ -314,6 +315,9 @@ const SRC = {
   jptJtr: {n: "jptaxrefund：J-TaxRefund", u: "https://jptaxrefund.com/blog/j-taxrefund-guide", t: "彙整網站"},
   jptApps: {n: "jptaxrefund：退稅 App", u: "https://jptaxrefund.com/blog/japan-tax-refund-apps", t: "彙整網站"},
   jptMethods: {n: "jptaxrefund：店家公告手續費", u: "https://jptaxrefund.com/refund-methods", t: "彙整網站"},
+  amexTwFee: {n: "台灣美國運通：信用卡費用表", u: "https://www.americanexpress.com/content/dam/amex/tw/AnnualReport/grcc_rcp_fees_rates.pdf", t: "發卡機構官方"},
+  jlJpr: {n: "JL TALKS：JPrefund 註冊", u: "https://blog.jesselin.com/archives/195547/jprufund-taiwan-register-tax-refund/", t: "部落格"},
+  ayacaApps: {n: "ayaca：4 大退稅平台比較", u: "https://ayaca.tw/japan-tax-refund-apps/", t: "部落格"},
   lightsplit: {n: "Lightsplit 計算機", u: "https://lightsplit.com/tools/japan-tax-refund", t: "彙整網站"},
   buyit: {n: "Buy It There", u: "https://buyitthere.net/posts/global-blue-or-planet/", t: "部落格"},
   jpwalk: {n: "JPWalk", u: "https://jpwalk.net/japan-guide/japan-taxfree-2026/", t: "部落格"},
@@ -489,6 +493,12 @@ STORES.forEach(s => { if (TFJP_OK.includes(s.id)) s.sc.forEach(x => { if (!x.src
 const METHOD_RULES = {
   jtrVisa: {usd: 0.70, under: 2000, status: ST.TWO, srcs: ["beurPlat", "jptJtr"]},
   gbScheme: {eurMax: 1, status: ST.TWO, srcs: ["lightsplit", "buyit"], note: "出處為 2023 年條款轉載"},
+  amex: {
+    jtr: {warn: "J-TaxRefund 可退 Amex 只有單一來源（部落格）；退 Amex 是否另收費用查不到，結果未扣此項", upper: true},
+    jpr: {warn: "JPrefund 能否退 Amex 來源衝突：一說可以，一說只收 Visa、Mastercard；費用也查不到，結果未扣此項。改用 Visa 或 Mastercard 較保險", upper: true},
+    pie: {warn: "查不到 PIE VAT 能否提領到 Amex 及相關費用，結果未扣此項", upper: true},
+    smaregi: {warn: "查不到 Smaregi 能否退到 Amex", upper: true}
+  },
   gbFx: {loBp: 200, hiBp: 500, status: ST.ONE, srcs: ["jptCard"], note: "一般條款 2% 至 4%、說明中心 3% 至 5%，兩者衝突，取 2% 至 5% 區間；JCB 以日圓入帳不適用"},
   jprMaybe: {bp: 500, status: ST.TWO, srcs: ["jptJpr", "jrg"], note: "旅客回報約 5%，未列入計算，只提醒"},
   pieWithdraw: {lo: 28, hi: 36, status: ST.OFF, srcs: ["pieHelp"]},
@@ -524,6 +534,12 @@ const RULE_ROWS = [
   ["Global Blue 匯兌加成", "一般條款 2% 至 4%，說明中心 3% 至 5%（非 JCB）", "退款額", "本工具取 2% 至 5%", ["jptCard"], ST.ONE],
   ["Global Blue 刷卡小額費", "每張單最多 1 歐元（2023 年條款）", "每張單", "只提醒", ["lightsplit", "buyit"], ST.TWO],
   ["J-TaxRefund Visa 小額費", "扣店家費後未滿 2,000 日圓，每筆 0.70 美元", "每筆", "門檻 2,000", ["beurPlat", "jptJtr"], ST.TWO],
+  ["Amex：J-TaxRefund", "可退；是否另收費用查不到", "無", "無", ["linStore"], ST.ONE],
+  ["Amex：JPrefund（說法 A）", "可退（另列 Diners）", "無", "無", ["jlJpr"], ST.ONE],
+  ["Amex：JPrefund（說法 B）", "只收 Visa、Mastercard，JCB 等陸續加入", "無", "無", ["lightsplit", "ayacaApps"], ST.ONE],
+  ["Amex：Global Blue", "可退；非 JCB 卡一樣有匯兌加成", "退款額", "無", ["jptCard"], ST.ONE],
+  ["Amex：PIE VAT、Smaregi", "查不到", "無", "無", [], ST.NONE],
+  ["台灣美國運通國外交易服務費", "每筆 2%；退款入帳是否也收查不到", "交易金額", "無", ["amexTwFee"], ST.OFF],
   ["J-TaxRefund 登錄期限", "購買隔天起 180 天", "天數", "無", ["lightsplit", "jptJtr"], ST.TWO],
   ["J-TaxRefund 匯款門檻（說法 A）", "退稅額 10 萬日圓以上", "退款額", "無", ["jptApps", "conqJj"], ST.ONE],
   ["J-TaxRefund 匯款門檻（說法 B）", "退稅額 100 萬日圓", "退款額", "無", ["jpwalk"], ST.ONE],
@@ -560,6 +576,7 @@ const COMPANY_INFO = [
 ];
 
 const UNCERTAIN = [
+  "American Express：J-TaxRefund 可退只有單一來源，額外費用查不到；JPrefund 可不可退兩說衝突；PIE VAT、Smaregi 查不到；台灣美國運通國外交易費 2% 是否也套用在退款入帳查不到。選 Amex 時結果都標「最多」。",
   "三越伊勢丹手續費：1.55% 與 2.3% 兩說並列，官方公告（2026-12-10 重新確認）沒寫費率，只寫購買當天要到免稅櫃台辦理；兩說各自只有一個可核對的來源。",
   "SunDrug、LUMINE：退稅公司說法不一致，會影響能否在羽田領現。",
   "Cash Japan 每筆 100 至 500 日圓上下限：官方只寫可能適用，沒寫金額，試算同時算套用與不套用。",
@@ -581,8 +598,8 @@ const UNCERTAIN = [
 ];
 
 // 來源重新核對結果（2026-12-10）
-const SRC_OK = ["sugiOff","nta90","foodTax","tfSmaregi","tfJtr","pieStation","tfKomehyo","tfBic","tfHoka","tfJpr","tfjp","tfPolo","tfSmaregi","tfGb","kixCustoms","takaKyoto","hankyuOff","mlit21","mlit23","mlit44","mlit50","customs","narita","cjTerms","cjGet","glory","taxfreejp","linCash","linStore","beurFee","beurPlat","pieHelp","jptJpr","jptJtr","jptApps","jptMethods","jptCard","lightsplit","buyit","jpwalk","jpwalkUq","teamtw","jrg","jrgSd","sdIntro","tripfun","ppih","taka","isetan","tvbs","harakado","pieStation","prtimes","weilai","yahooAbc","wells","onitsuka","iwatani"];
-const SRC_FAIL = {ntaLeaf: "PDF 只看過搜尋摘要", gbJapan: "動態網頁，只看過搜尋摘要", jptGb: "只看過搜尋摘要", jprGuide: "只看過搜尋摘要", ljBic: "只看過搜尋摘要", rlFlagship: "只看過搜尋摘要", hbGuide: "只看過搜尋摘要", bufferStore: "只看過搜尋摘要", satDkym: "只看過搜尋摘要", satParco: "只看過搜尋摘要", dsmg: "只看過搜尋摘要", aviation: "付費牆，只看過搜尋摘要（引述關西機場公司：現金在出境審查後領）", peoplenews: "只看過搜尋摘要", peoplenews2: "只看過搜尋摘要", conqJj: "網站禁止工具讀取，只看過搜尋摘要", conqPie: "網站禁止工具讀取，只看過搜尋摘要", conqStores: "網站禁止工具讀取，只看過搜尋摘要", gbTerms: "動態網頁，重新開啟時讀不到內文，研究時的搜尋摘要有此條文", sdShop: "重新開啟時讀取錯誤，研究時的搜尋摘要有此內容"};
+const SRC_OK = ["amexTwFee","sugiOff","nta90","foodTax","tfSmaregi","tfJtr","pieStation","tfKomehyo","tfBic","tfHoka","tfJpr","tfjp","tfPolo","tfSmaregi","tfGb","kixCustoms","takaKyoto","hankyuOff","mlit21","mlit23","mlit44","mlit50","customs","narita","cjTerms","cjGet","glory","taxfreejp","linCash","linStore","beurFee","beurPlat","pieHelp","jptJpr","jptJtr","jptApps","jptMethods","jptCard","lightsplit","buyit","jpwalk","jpwalkUq","teamtw","jrg","jrgSd","sdIntro","tripfun","ppih","taka","isetan","tvbs","harakado","pieStation","prtimes","weilai","yahooAbc","wells","onitsuka","iwatani"];
+const SRC_FAIL = {jlJpr: "只看過搜尋摘要", ayacaApps: "只看過搜尋摘要", ntaLeaf: "PDF 只看過搜尋摘要", gbJapan: "動態網頁，只看過搜尋摘要", jptGb: "只看過搜尋摘要", jprGuide: "只看過搜尋摘要", ljBic: "只看過搜尋摘要", rlFlagship: "只看過搜尋摘要", hbGuide: "只看過搜尋摘要", bufferStore: "只看過搜尋摘要", satDkym: "只看過搜尋摘要", satParco: "只看過搜尋摘要", dsmg: "只看過搜尋摘要", aviation: "付費牆，只看過搜尋摘要（引述關西機場公司：現金在出境審查後領）", peoplenews: "只看過搜尋摘要", peoplenews2: "只看過搜尋摘要", conqJj: "網站禁止工具讀取，只看過搜尋摘要", conqPie: "網站禁止工具讀取，只看過搜尋摘要", conqStores: "網站禁止工具讀取，只看過搜尋摘要", gbTerms: "動態網頁，重新開啟時讀不到內文，研究時的搜尋摘要有此條文", sdShop: "重新開啟時讀取錯誤，研究時的搜尋摘要有此內容"};
 UNCERTAIN.push("重新核對時讀不到的來源：CONQTRIP（禁止工具讀取）、Global Blue 旅客條款、SmartDetax 店家頁。用到這些來源的數字（例如西武百貨只靠 CONQTRIP）可信度較低。");
 UNCERTAIN.push("2027 年 4 月起食品消費稅可能從 8% 降到 1%，為期兩年：法案已於 2026/11/6 通過眾議院，執政黨目標在 12/12 臨時國會結束前通過參議院，但在參議院未過半，尚未成立。若成真，2027/4 以後買的茶葉與食品退稅會很少；試算時稅率仍可自選。");
 
@@ -653,6 +670,7 @@ function calcScenario(scn, b, method, s) {
       }
       if (co === "pie") plats = [METHOD_RULES.pieWithdraw.lo, METHOD_RULES.pieWithdraw.hi].map(bp => { const y = Math.round(b.pretax * bp / 10000); return {fee: y, f: `PIE VAT 提領費 = 未稅 ${fmt(b.pretax)} × ${pctStr(bp)} = ${fmt(y)}`}; });
       if (co === "smaregi" || co === "unknown") { out.upper = true; out.warns.push("查不到此退稅公司的退款方式費用，結果未扣此項"); }
+      if (s.brand === "amex" && METHOD_RULES.amex[co]) { const a = METHOD_RULES.amex[co]; if (a.upper) out.upper = true; out.warns.push(a.warn); }
       if (co === "jpr") { const y = Math.round(refund * METHOD_RULES.jprMaybe.bp / 10000); out.warns.push(`JPrefund 可能另扣約 5%（約 ${fmt(y)} 日圓），來自旅客回報，未列入計算`); }
       if (co === "gb") {
         out.warns.push("Global Blue 每張單可能另扣最多 1 歐元（2023 年條款資料），未列入計算");
@@ -803,7 +821,15 @@ const TESTS = [
   {id: 33, name: "KOMEHYO（JPrefund，手續費未知）", r: {store: "komehyo", amount: 100000, type: "pretax", rate: 10, method: "card"}, s: {airport: "narita", brand: "mc", issuer: 0},
     hand: "已知退稅公司但手續費查不到，應顯示無法試算", exp: {unknown: true}},
   {id: 34, name: "松本清未稅 0.33%：未稅 10,000，退 Mastercard，發卡行 1.5%", r: {store: "matsukiyo", amount: 10000, type: "pretax", rate: 10, method: "card"}, s: {airport: "narita", brand: "mc", issuer: 1.5},
-    hand: "稅 1,000；店家手續費 10,000 × 0.33% = 33 → 967；967 × 1.5% = 14.505 → 15；實拿 952", exp: {lo: 952, hi: 952}}
+    hand: "稅 1,000；店家手續費 10,000 × 0.33% = 33 → 967；967 × 1.5% = 14.505 → 15；實拿 952", exp: {lo: 952, hi: 952}},
+  {id: 35, name: "松本清（J-TaxRefund）退 Amex，發卡行 2%", r: {store: "matsukiyo", amount: 10000, type: "pretax", rate: 10, method: "card"}, s: {airport: "narita", brand: "amex", issuer: 2},
+    hand: "稅 1,000；扣 33 → 967；不套 Visa 小額費；967 × 2% = 19.34 → 19；最多 948（Amex 額外費用查不到，應標最多並提醒）", exp: {lo: 948, hi: 948, upper: true, warn: "Amex", warnExpected: true}},
+  {id: 36, name: "高島屋（Global Blue）退 Amex，發卡行 0%", r: {store: "takashimaya", amount: 20000, type: "pretax", rate: 10, method: "card"}, s: {airport: "narita", brand: "amex", issuer: 0},
+    hand: "稅 2,000 × 23% = 460 → 1,540；非 JCB 匯兌加成 2% 扣 31 → 1,509，5% 扣 77 → 1,463；結果 1,463 至 1,509", exp: {lo: 1463, hi: 1509}},
+  {id: 37, name: "3COINS（JPrefund）退 Amex", r: {store: "3coins", amount: 5000, type: "pretax", rate: 10, method: "card"}, s: {airport: "narita", brand: "amex", issuer: 0},
+    hand: "稅 500，扣定額 320 → 180；JPrefund 能否退 Amex 來源衝突，應標最多並提醒", exp: {lo: 180, hi: 180, upper: true, warn: "Amex", warnExpected: true}},
+  {id: 38, name: "3COINS（JPrefund）退 Mastercard 不應出現 Amex 提醒", r: {store: "3coins", amount: 5000, type: "pretax", rate: 10, method: "card"}, s: {airport: "narita", brand: "mc", issuer: 0},
+    hand: "稅 500，扣 320 → 180；Mastercard 不受 Amex 規則影響", exp: {lo: 180, hi: 180, warn: "Amex", warnExpected: false}}
 ];
 
 function runTest(t) {
@@ -818,7 +844,7 @@ function runTest(t) {
     got = (lo === hi ? fmt(lo) : fmt(lo) + " 至 " + fmt(hi)) + (res.upper ? "（最多）" : "");
     pass = lo === t.exp.lo && hi === t.exp.hi && (!!t.exp.upper === !!res.upper);
     if ("edge" in t.exp) { got += res.edge ? "，有門檻邊緣提醒" : "，無門檻邊緣提醒"; pass = pass && res.edge === t.exp.edge; }
-    if (t.exp.warn) { const has = res.scen.some(o => o.warns.some(w => w.includes(t.exp.warn))); got += has ? "，有上限提醒" : "，無上限提醒"; pass = pass && has === t.exp.warnExpected; }
+    if (t.exp.warn) { const has = res.scen.some(o => o.warns.some(w => w.includes(t.exp.warn))); got += has ? `，有「${t.exp.warn}」提醒` : `，無「${t.exp.warn}」提醒`; pass = pass && has === t.exp.warnExpected; }
   }
   return {got, pass};
 }
