@@ -201,6 +201,12 @@ body.v-calc .dock.has{display:block}
 
 <section id="calc" hidden>
   <h2>收據試算</h2>
+  <div class="card"><h3>先看懂：退稅會被扣哪些錢</h3>
+    <p>你能退的是<b>消費稅</b>（一般商品 10%、食品 8%），但拿到手之前會被扣兩層費用：</p>
+    <ol><li><b>店家手續費</b>：店家或退稅公司從消費稅裡先扣掉的費用。店家資料寫「未稅價的 0.33%」，意思是手續費等於未稅價乘以 0.33%，不是退稅 0.33%。</li>
+    <li><b>退款方式的費用</b>：機場領現扣 Cash Japan 或 Self Tax Refund 手續費；退到信用卡扣發卡行海外手續費（在下方「出發設定」填你的卡）。</li></ol>
+    <p class="muted">例：松本清未稅 10,000 日圓，消費稅 1,000；店家手續費 10,000 × 0.33% = 33，退稅公司退 967；退到發卡行海外手續費 1.5% 的卡，再扣約 15，實拿約 952。</p>
+  </div>
   <div class="card">
     <h3>出發設定</h3>
     <div class="row2">
@@ -429,7 +435,7 @@ const STORES = [
   {id: "hjsmall", cat: "原宿與澀谷", name: "原宿周邊小店（有加入 PIE VAT Station）", sc: [sc("", "pie", {k: "range", lo: 150, hi: 300}, ST.OFF, ["prtimes", "pieHelp"], "哪些店加入查不到，購物時看店內告示")]},
   {id: "s109", cat: "原宿與澀谷", name: "SHIBUYA109", sc: [sc("", "pie", {k: "pretax", bp: 155}, ST.TWO, ["beurFee", "weilai"])]},
   {id: "laforet", cat: "原宿與澀谷", name: "Laforet 原宿", sc: [sc("", "unknown", {k: "unknown"}, ST.NONE, [])]},
-  {id: "hjother", cat: "原宿與澀谷", name: "原宿其他設計小店", sc: [sc("", "unknown", {k: "unknown"}, ST.NONE, [], "請在店內問清楚後用自訂費率")]},
+  {id: "hjother", cat: "原宿與澀谷", name: "原宿其他設計小店", sc: [sc("", "unknown", {k: "unknown"}, ST.NONE, [], "請在店內問清楚後用「手動修改店家手續費」")]},
   // 運動
   {id: "abc", cat: "運動品牌", name: "ABC-MART", sc: [sc("", "jtr", {k: "pretax", bp: 150}, ST.TWO, ["linStore", "conqStores", "yahooAbc"], "分店可能不同")]},
   {id: "onitsuka", cat: "運動品牌", name: "Onitsuka Tiger", sc: [sc("", "gb", {k: "pretax", bp: 200}, ST.ONE, ["linStore", "conqStores"], "官方：11/1 起免稅購買不接受退貨退款；CONQTRIP 無法核對，實際只有一個來源")]},
@@ -562,7 +568,7 @@ const UNCERTAIN = [
   "阪急 300 萬以上 1.8%、1,000 萬以上 1.6%，以及阪神 1.55%、近鐵 2.3%、Joshin 1%、EDION 210 日圓：都只有單一來源。",
   "JR 京都伊勢丹新制費率（taxfree.jp 列為 Global Blue）、京都茶舖本店是否為免稅店：查不到。",
   "taxfree.jp 交叉比對（2026-12-10）：只列退稅公司，不列手續費。退稅公司一致的有阪急、阪神、近鐵、大丸、高島屋、丸井、西武、三越伊勢丹、松屋銀座、UNIQLO、GU、ABC-MART、松本清、SunDrug（說法 A）、mont-bell、Polo Ralph Lauren；唐吉訶德、Welcia、3COINS、COSMOS、Onitsuka Tiger 在該站標示未確認；潮牌、京王、小田急、東武、LUMINE、SUGI、鶴羽、2nd STREET 在該站找不到頁面。",
-  "潮牌：RRL、Ralph Lauren（Global Blue）、Buffer、HUMAN MADE（Smaregi）、NOAH（Global Blue 或 J-TaxRefund）的退稅公司為使用者提供，手續費都查不到（Global Blue 無統一費率、Smaregi 由店家公告）；NEIGHBORHOOD、Supreme 路面店不提供免稅（使用者提供）；Saturdays NYC、Dover Street Market Ginza 的退稅公司查不到。到店看收據後用「手動修改費率」試算。",
+  "潮牌：RRL、Ralph Lauren（Global Blue）、Buffer、HUMAN MADE（Smaregi）、NOAH（Global Blue 或 J-TaxRefund）的退稅公司為使用者提供，手續費都查不到（Global Blue 無統一費率、Smaregi 由店家公告）；NEIGHBORHOOD、Supreme 路面店不提供免稅（使用者提供）；Saturdays NYC、Dover Street Market Ginza 的退稅公司查不到。到店看收據後用「手動修改店家手續費」試算。",
   "全國連鎖店（藥妝、UNIQLO、運動品牌、大丸、高島屋）以東京查到的費率套用到關西分店，分店可能不同。",
   "Self Tax Refund 手續費：未稅 1.1% 或稅額 11%，買 8% 食品時結果不同，試算兩者並列。",
   "Global Blue 匯兌加成 2% 至 5% 與每張單 1 歐元：資料來源少且偏舊。",
@@ -795,7 +801,9 @@ const TESTS = [
   {id: 32, name: "BicCamera 未稅 10,000 退 Mastercard", r: {store: "bic", amount: 10000, type: "pretax", rate: 10, method: "card"}, s: {airport: "narita", brand: "mc", issuer: 0},
     hand: "稅 1,000；手續費 0；實拿 1,000", exp: {lo: 1000, hi: 1000}},
   {id: 33, name: "KOMEHYO（JPrefund，手續費未知）", r: {store: "komehyo", amount: 100000, type: "pretax", rate: 10, method: "card"}, s: {airport: "narita", brand: "mc", issuer: 0},
-    hand: "已知退稅公司但手續費查不到，應顯示無法試算", exp: {unknown: true}}
+    hand: "已知退稅公司但手續費查不到，應顯示無法試算", exp: {unknown: true}},
+  {id: 34, name: "松本清未稅 0.33%：未稅 10,000，退 Mastercard，發卡行 1.5%", r: {store: "matsukiyo", amount: 10000, type: "pretax", rate: 10, method: "card"}, s: {airport: "narita", brand: "mc", issuer: 1.5},
+    hand: "稅 1,000；店家手續費 10,000 × 0.33% = 33 → 967；967 × 1.5% = 14.505 → 15；實拿 952", exp: {lo: 952, hi: 952}}
 ];
 
 function runTest(t) {
@@ -824,12 +832,12 @@ const stClass = st => ({[ST.OFF]: "st-off", [ST.TWO]: "st-two", [ST.ONE]: "st-on
 const badge = st => `<span class="badge ${stClass(st)}">${esc(st)}</span>`;
 const srcLinks = keys => keys.length ? keys.map(k => `<a href="${SRC[k].u}" target="_blank" rel="noopener">${esc(SRC[k].n)}</a>`).join("、") : "無";
 const feeText = m => ({
-  pretax: () => m.bp === 0 ? "0%" : `未稅價 ${pctStr(m.bp)}`,
-  range: () => `未稅價 ${pctStr(m.lo)} 至 ${pctStr(m.hi)}`,
+  pretax: () => m.bp === 0 ? "0%" : `未稅價的 ${pctStr(m.bp)}`,
+  range: () => `未稅價的 ${pctStr(m.lo)} 至 ${pctStr(m.hi)}`,
   taxShare: () => `消費稅額的 ${pctStr(m.bp)}`,
   taxTier: () => "消費稅額的 23%（未稅 100 萬以上 21%）",
-  tierPretax: () => "未稅價 " + m.tiers.map(([min, bp]) => (min ? fmt(min) + " 以上 " : "") + pctStr(bp)).join("、"),
-  incl: () => `含稅價 ${pctStr(m.bp)}`,
+  tierPretax: () => "未稅價的 " + m.tiers.map(([min, bp]) => (min ? fmt(min) + " 以上 " : "") + pctStr(bp)).join("、"),
+  incl: () => `含稅價的 ${pctStr(m.bp)}`,
   fixed: () => `每張收據 ${fmt(m.yen)} 日圓`,
   none: () => "路面店不提供免稅",
   unknown: () => "查不到"
@@ -872,11 +880,25 @@ function availFor(r, method) {
   return {all: ok === res.length, none: ok === 0, reasons: [...new Set(res.filter(x => !x.av.ok).map(x => (x.sc.label ? x.sc.label + "：" : "") + x.av.reason))]};
 }
 
+const CKIND_HELP = {
+  pretax: {ph: "例如 0.33", ex: "例：店家寫「手續費為未稅價的 0.33%」，選「未稅價的 %」填 0.33。未稅 10,000 日圓時手續費 33 日圓。"},
+  taxShare: {ph: "例如 23", ex: "例：店家寫「手續費為消費稅額的 23%」，選「消費稅額的 %」填 23。消費稅 1,000 日圓時手續費 230 日圓。"},
+  incl: {ph: "例如 2.15", ex: "例：店家寫「手續費為含稅價的 2.15%」，選「含稅價的 %」填 2.15。含稅 11,000 日圓時手續費約 237 日圓。"},
+  fixed: {ph: "例如 320", ex: "例：店家寫「每張收據收 320 日圓」，選「每張收據固定日圓」填 320。"}
+};
+function cValWarn(r) {
+  const v = Number(r.cVal);
+  if (!r.useCustom || r.cVal === "" || isNaN(v)) return "";
+  if ((r.cKind === "pretax" || r.cKind === "incl") && v >= 7) return `手續費 ${v}% 幾乎吃掉整筆消費稅，退款會接近 0。這裡要填的是店家手續費，不是退稅比例（10% 或 8%），請再確認。`;
+  if (r.cKind === "taxShare" && v > 100) return "消費稅額的 % 不會超過 100，請再確認。";
+  return "";
+}
+
 function receiptHTML(r, i) {
   const st = STORES.find(x => x.id === r.store);
   const methods = ["card", "cashjapan", "str"].map(m => ({m, a: availFor(r, m)}));
   const mNotes = methods.filter(x => x.a.reasons.length).map(x => `<li><b>${METHOD_NAMES[x.m]}</b>${x.a.none ? "（已停用）" : "（部分情境不可用）"}：${esc(x.a.reasons.join("；"))}</li>`).join("");
-  const info = st.sc.map(sc => `<div class="scline">${sc.label ? `<b>${esc(sc.label)}</b> ` : ""}${esc(COMPANIES[sc.co].name)}｜${esc(feeText(sc.fee))} ${badge(sc.status)}${sc.note ? `<div class="note">${esc(sc.note)}</div>` : ""}<div class="src">來源：${srcLinks(sc.srcs)}</div>${REG[sc.co] ? `<div class="src">登錄：${linkList(REG[sc.co].links)}</div>` : ""}</div>`).join("");
+  const info = st.sc.map(sc => `<div class="scline">${sc.label ? `<b>${esc(sc.label)}</b> ` : ""}退稅公司 ${esc(COMPANIES[sc.co].name)}｜店家手續費 ${esc(feeText(sc.fee))} ${badge(sc.status)}${sc.note ? `<div class="note">${esc(sc.note)}</div>` : ""}<div class="src">來源：${srcLinks(sc.srcs)}</div>${REG[sc.co] ? `<div class="src">登錄：${linkList(REG[sc.co].links)}</div>` : ""}</div>`).join("");
   return `<div class="card receipt" data-i="${i}">
     <div class="rhead"><h3>收據 ${i + 1}</h3>${state.receipts.length > 1 ? `<button class="ghost del" data-act="del">刪除</button>` : ""}</div>
     <label>店家<select data-k="store">${storeOptions(r.store)}</select></label>
@@ -891,13 +913,16 @@ function receiptHTML(r, i) {
     </div>
     ${mNotes ? `<ul class="mnotes">${mNotes}</ul>` : ""}
     ${!r.useCustom && st.sc.some(x => TIER_KINDS.includes(x.fee.k)) ? `<label>同日在此店的未稅合計（選填，多張收據時填）<input data-k="dayTotal" type="number" inputmode="numeric" min="0" value="${esc(r.dayTotal || "")}" placeholder="例如 1200000，達 100 萬以上手續費會降低"></label>` : ""}
-    <details class="custom" ${r.useCustom || r.store === "custom" ? "open" : ""}><summary>手動修改費率</summary>
-      <label class="chk"><input type="checkbox" data-k="useCustom" ${r.useCustom ? "checked" : ""}> 使用自訂費率（取代上方資料）</label>
+    <details class="custom" ${r.useCustom || r.store === "custom" ? "open" : ""}><summary>手動修改店家手續費</summary>
+      <p class="muted">店家說的手續費和上方資料不同，或上方顯示「查不到」時才需要填。這裡只填<b>店家手續費</b>，不是退稅比例：退稅金額由上方「稅率」自動算（10% 或 8%），領現或退卡的費用也會另外自動扣。</p>
+      <label class="chk"><input type="checkbox" data-k="useCustom" ${r.useCustom ? "checked" : ""}> 改用我填的店家手續費（取代上方資料）</label>
       <div class="row3">
         <label>退稅公司<select data-k="cCo">${Object.keys(COMPANIES).map(k => `<option value="${k}" ${k === r.cCo ? "selected" : ""}>${esc(COMPANIES[k].name)}</option>`).join("")}</select></label>
-        <label>計費方式<select data-k="cKind"><option value="pretax" ${r.cKind === "pretax" ? "selected" : ""}>未稅價 %</option><option value="taxShare" ${r.cKind === "taxShare" ? "selected" : ""}>消費稅額 %</option><option value="incl" ${r.cKind === "incl" ? "selected" : ""}>含稅價 %</option><option value="fixed" ${r.cKind === "fixed" ? "selected" : ""}>每張定額（日圓）</option></select></label>
-        <label>數值<input data-k="cVal" type="number" step="0.01" min="0" value="${esc(r.cVal)}" placeholder="例如 1.5"></label>
+        <label>手續費怎麼算<select data-k="cKind"><option value="pretax" ${r.cKind === "pretax" ? "selected" : ""}>未稅價的 %</option><option value="taxShare" ${r.cKind === "taxShare" ? "selected" : ""}>消費稅額的 %</option><option value="incl" ${r.cKind === "incl" ? "selected" : ""}>含稅價的 %</option><option value="fixed" ${r.cKind === "fixed" ? "selected" : ""}>每張收據固定日圓</option></select></label>
+        <label>手續費數值${r.cKind === "fixed" ? "（日圓）" : "（%）"}<input data-k="cVal" type="number" step="0.01" min="0" value="${esc(r.cVal)}" placeholder="${CKIND_HELP[r.cKind].ph}"></label>
       </div>
+      <p class="muted">${esc(CKIND_HELP[r.cKind].ex)}</p>
+      <div class="alert warn" id="cw${i}" ${cValWarn(r) ? "" : "hidden"}>${esc(cValWarn(r))}</div>
     </details>
     <div class="result" id="res${i}"></div>
   </div>`;
@@ -913,7 +938,7 @@ function resultHTML(r, res) {
   if (res.noTaxFree) return head + `<div class="alert bad">這家店的路面門市不提供免稅，買了也不能退稅。要退稅請到有專櫃的百貨或選品店購買，並在上方改選那家店。</div>`;
   if (!res.eligible) return head + `<div class="alert bad">未稅 ${fmt(b.pretax)} 未滿 5,000 日圓，不符合退稅門檻，實拿 0。同店同日的收據可合計，請合併成一張輸入。</div>`;
   if (!res.scen.length) return head + `<div class="alert bad">這個退款方式不能用：${esc(res.blocked.map(x => (x.label ? x.label + "：" : "") + x.reason).join("；"))}</div>`;
-  if (!res.lo) return head + `<div class="alert bad">無法試算：店家手續費查不到。請在店內確認後，用「手動修改費率」輸入。</div>`;
+  if (!res.lo) return head + `<div class="alert bad">無法試算：店家手續費查不到。請在店內確認後，用「手動修改店家手續費」輸入。</div>`;
   const sf = lineRange(res, "store"), mf = lineRange(res, "method"), fx = lineRange(res, "fx");
   const isCard = r.method === "card";
   const fxTxt = isCard ? (state.settings.issuer === "" ? rng(fx[0], fx[1]) + "（發卡行費率未填，未計入）" : rng(fx[0], fx[1])) : "0（日圓現金）";
@@ -993,11 +1018,14 @@ function bindCalc() {
     const card = e.target.closest(".receipt"); if (!card) return;
     const r = state.receipts[card.dataset.i], k = e.target.dataset.k; if (!k) return;
     r[k] = e.target.type === "checkbox" ? e.target.checked : e.target.value;
-    if (["store", "useCustom", "cCo"].includes(k)) {
+    if (["store", "useCustom", "cCo", "cKind"].includes(k)) {
       if (k === "store" && r.store === "custom") r.useCustom = true;
       pickMethod(r);
       renderCalc();
-    } else updateResults();
+    } else {
+      if (k === "cVal") { const w = $("#cw" + card.dataset.i), t = cValWarn(r); if (w) { w.textContent = t; w.hidden = !t; } }
+      updateResults();
+    }
   });
   $("#receipts").addEventListener("click", e => {
     if (e.target.dataset.act === "del") { state.receipts.splice(e.target.closest(".receipt").dataset.i, 1); renderCalc(); }
@@ -1020,7 +1048,7 @@ function renderCompanies() {
       ${REG[c.co] ? `<div class="storeinfo"><b>要先註冊嗎？</b>${esc(REG[c.co].need)}<div style="margin-top:4px"><b>官方連結：</b>${linkList(REG[c.co].links)}</div>${REG[c.co].warn ? `<div class="note">${esc(REG[c.co].warn)}</div>` : ""}<div class="src">來源：${srcLinks(REG[c.co].src)}</div></div>` : ""}
       <dl><dt>合作店家（本表）</dt><dd>${esc(shops)}</dd><dt>退款方式</dt><dd>${esc(c.methods)}</dd><dt>各機場能否領現</dt><dd>${esc(cashByAirport(c.co))}</dd><dt>登錄期限</dt><dd>${esc(c.deadline)}</dd><dt>手續費</dt><dd>${esc(c.fee)}</dd></dl>
       <div class="src">來源：${srcLinks(c.srcs)}</div></div>`;
-  }).join("") + `<div class="card"><h3>其他業者</h3><p>Ocean、Planet、日本免稅、Smaregi 等也有店家使用，費率資料很少。遇到時請看收據或店內告示，再用「手動修改費率」試算。</p></div>`;
+  }).join("") + `<div class="card"><h3>其他業者</h3><p>Ocean、Planet、日本免稅、Smaregi 等也有店家使用，費率資料很少。遇到時請看收據或店內告示，再用「手動修改店家手續費」試算。</p></div>`;
 }
 function renderTable() {
   const rows1 = RULE_ROWS.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${srcLinks(r[4])}</td><td>${[...new Set(r[4].map(k => SRC[k].t))].join("、") || "無"}</td><td>${CHECKED}</td><td>${badge(r[5])}</td></tr>`).join("");
