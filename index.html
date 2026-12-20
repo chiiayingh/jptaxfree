@@ -159,7 +159,7 @@ select,input{display:block;width:100%;margin-top:5px;font:inherit;font-size:16px
 select:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--ind);outline-offset:2px}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 @media(max-width:480px){.row3,.row2{grid-template-columns:minmax(0,1fr)}}
-.rsum{flex:1;font-size:13px;color:var(--mute);text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.racts{display:flex;gap:6px}.drow{align-items:end}.drow .ghost{width:100%}
+.rsum{margin:2px 0 10px;padding:8px 10px;background:var(--soft);border-radius:10px;font-size:14px;line-height:1.5;overflow-wrap:anywhere}.rsum .rs1{font-weight:700}.rsum .rs2{color:var(--mute)}.rsum .rs2.act{color:var(--ink);font-weight:700}.rsum .rs3{color:var(--mute);font-size:13px}.racts{display:flex;gap:6px}.drow{display:flex;gap:8px;align-items:end}.drow label:first-child{flex:1;min-width:0}.drow .ghost{white-space:nowrap;margin-bottom:2px}.actual{margin-top:14px;padding-top:12px;border-top:1.5px dashed var(--line)}
 .rhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .receipt{border-left:5px solid var(--red)}
 button{font:inherit;cursor:pointer}
@@ -929,6 +929,10 @@ const TESTS = [
     hand: "1,620 減 1,500 = 120，且試算標最多"},
   {id: 63, name: "實際入帳比對：沒填不顯示", dt: {k: "actual", v: ["", 1620, 1630, false], exp: ""},
     hand: "空字串代表沒填，不比對"}
+  ,{id: 64, name: "實際退款方式：有選就用選的", dt: {k: "amethod", r: {method: "card", actualMethod: "str"}, exp: "str"},
+    hand: "上方選退卡，實際改選 Self Tax Refund，比對用 str"},
+  {id: 65, name: "實際退款方式：沒選就用上方的", dt: {k: "amethod", r: {method: "cashjapan", actualMethod: ""}, exp: "cashjapan"},
+    hand: "actualMethod 是空字串，退回用 method"}
 ];
 
 function runTest(t) {
@@ -938,6 +942,7 @@ function runTest(t) {
     else if (d.k === "issues") v = dateIssues(d.date, d.depart || "", d.today || "").length;
     else if (d.k === "group") { const g = sameDayGroups(d.list)[d.key]; v = g ? g.n + "張，未稅" + g.pretax : "無"; }
     else if (d.k === "actual") v = compareActual(d.v[0], d.v[1], d.v[2], d.v[3]);
+    else if (d.k === "amethod") v = actualMethodOf(d.r);
     else if (d.k === "between") v = daysBetween(d.a, d.b);
     return {got: String(v), pass: v === d.exp};
   }
@@ -983,6 +988,7 @@ function dateIssues(date, depart, today) {
   } else if (today && today > dl) out.push(`已超過期限 ${dl}，若還沒出境就不能退。`);
   return out;
 }
+function actualMethodOf(r) { return r.actualMethod || r.method; }
 function compareActual(actual, lo, hi, upper) {
   const a = Number(actual);
   if (actual === "" || actual == null || isNaN(a) || !lo) return "";
@@ -1026,7 +1032,7 @@ const METHOD_NAMES = {card: "信用卡或其他非現金", cashjapan: "現金：
 // ---- 狀態 ----
 const DEFAULT_SETTINGS = {airport: "narita", region: "all", brand: "visa", issuer: "", usd: "", twd: "", depart: ""};
 let state = {settings: {...DEFAULT_SETTINGS}, receipts: []};
-function newReceipt(prev) { return {date: prev && prev.date !== undefined ? prev.date : todayStr(), store: "matsukiyo", amount: "", type: "incl", rate: 10, method: "card", useCustom: false, actual: "", cCo: "jtr", cKind: "pretax", cVal: "", dayTotal: ""}; }
+function newReceipt(prev) { return {date: prev && prev.date !== undefined ? prev.date : todayStr(), store: "matsukiyo", amount: "", type: "incl", rate: 10, method: "card", useCustom: false, actual: "", actualMethod: "", cCo: "jtr", cKind: "pretax", cVal: "", dayTotal: ""}; }
 function save() { try { localStorage.setItem("taxfree-tokyo", JSON.stringify(state)); } catch (e) {} }
 function load() { try { const s = JSON.parse(localStorage.getItem("taxfree-tokyo")); if (s && s.receipts) state = s; } catch (e) {} state.settings = {...DEFAULT_SETTINGS, ...(state.settings || {})}; if (!state.receipts.length) state.receipts.push(newReceipt()); }
 
@@ -1078,8 +1084,9 @@ function receiptHTML(r, i) {
   const mNotes = methods.filter(x => x.a.reasons.length).map(x => `<li><b>${METHOD_NAMES[x.m]}</b>${x.a.none ? "（已停用）" : "（部分情境不可用）"}：${esc(x.a.reasons.join("；"))}</li>`).join("");
   const info = st.sc.map(sc => `<div class="scline">${sc.label ? `<b>${esc(sc.label)}</b> ` : ""}退稅公司 ${esc(COMPANIES[sc.co].name)}｜店家手續費 ${esc(feeText(sc.fee))} ${badge(sc.status)}${sc.note ? `<div class="note">${esc(sc.note)}</div>` : ""}<div class="src">來源：${srcLinks(sc.srcs)}</div>${REG[sc.co] ? `<div class="src">登錄：${linkList(REG[sc.co].links)}</div>` : ""}</div>`).join("");
   return `<div class="card receipt" data-i="${i}">
-    <div class="rhead"><h3>收據 ${i + 1}</h3><span class="rsum" id="rs${i}"></span><span class="racts"><button class="ghost del" data-act="dup" title="複製店家、日期與退款方式，金額留空">複製</button>${state.receipts.length > 1 ? `<button class="ghost del" data-act="del">刪除</button>` : ""}</span></div>
-    <div class="row2 drow"><label>購買日期<input data-k="date" type="date" value="${esc(r.date || "")}"></label><label>&nbsp;<button type="button" class="ghost" data-act="today">設為今天</button></label></div>
+    <div class="rhead"><h3>收據 ${i + 1}</h3><span class="racts"><button class="ghost del" data-act="dup" title="複製店家、日期與退款方式，金額留空">複製</button>${state.receipts.length > 1 ? `<button class="ghost del" data-act="del">刪除</button>` : ""}</span></div>
+    <div class="rsum" id="rs${i}"></div>
+    <div class="row2 drow"><label>購買日期<input data-k="date" type="date" value="${esc(r.date || "")}"></label><button type="button" class="ghost" data-act="today">今天</button></div>
     <div id="dw${i}"></div>
     <label>店家<select data-k="store">${storeOptions(r.store)}</select></label>
     <div class="storeinfo">${info}</div>
@@ -1105,7 +1112,7 @@ function receiptHTML(r, i) {
       <div class="alert warn" id="cw${i}" ${cValWarn(r) ? "" : "hidden"}>${esc(cValWarn(r))}</div>
     </details>
     <div class="result" id="res${i}"></div>
-    <div class="actual"><label>實際入帳金額（日圓，選填，之後用來驗證試算）<input data-k="actual" type="number" inputmode="numeric" min="0" value="${esc(r.actual || "")}" placeholder="領到或入帳後填，例如 1624"></label><div class="alert info" id="ac${i}" hidden></div></div>
+    <div class="actual"><div class="row2"><label>實際退款方式<select data-k="actualMethod"><option value="">（沒選，用上方的退款方式）</option>${["card", "cashjapan", "str"].map(m => `<option value="${m}" ${r.actualMethod === m ? "selected" : ""}>${{card: "信用卡", cashjapan: "Cash Japan 領現", str: "Self Tax Refund 領現"}[m]}</option>`).join("")}</select></label><label>實際入帳金額（日圓）<input data-k="actual" type="number" inputmode="numeric" min="0" value="${esc(r.actual || "")}" placeholder="例如 1624"></label></div><p class="muted">選填，領到或入帳後填，用來驗證試算。實際用的方式和上方選的不同時（例如原本選退卡，機台卻整筆領現），請在這裡改選，才會用對的方式比對。</p><div class="alert info" id="ac${i}" hidden></div></div>
   </div>`;
 }
 
@@ -1177,9 +1184,11 @@ function updateResults() {
     addReceipt(T, res);
     const stn = STORES.find(x => x.id === r.store);
     const mName = {card: "退卡", cashjapan: "Cash Japan 領現", str: "Self Tax Refund 領現"}[r.method] || "", hasAct = r.actual !== "" && r.actual != null && !isNaN(Number(r.actual));
-    const acEl = $("#ac" + i), cmp = res.lo ? compareActual(r.actual, res.lo.net, res.hi.net, res.upper) : "";
-    acEl.hidden = !hasAct; acEl.textContent = hasAct ? (cmp || (res.lo ? "" : "這張沒有試算數字可比對")) + (r.method === "str" && state.receipts.filter(x => x.method === "str").length > 1 ? "。Self Tax Refund 機台只印合計，若單張金額是你自己推算的，請以合計為準" : "") : "";
-    $("#rs" + i).textContent = hasAct ? [r.date ? shortDate(r.date) : "未填日期", stn ? stn.name : "", "實際 " + mName + " ¥" + fmt(Number(r.actual))].filter(Boolean).join("｜") : [r.date ? shortDate(r.date) : "未填日期", stn ? stn.name : "", res.lo ? (res.upper ? "最多 " : "") + "試算 " + mName + " ¥" + (res.lo.net === res.hi.net ? fmt(res.lo.net) : fmt(res.lo.net) + " 至 " + fmt(res.hi.net)) : ""].filter(Boolean).join("｜");
+    const am = actualMethodOf(r), resA = am === r.method ? res : calcReceipt({...toCalc(r), method: am}, s), aName = {card: "信用卡", cashjapan: "Cash Japan 領現", str: "Self Tax Refund 領現"}[am];
+    const acEl = $("#ac" + i), pr = am === "str" ? preRange(resA) : null, cmp = resA.lo ? compareActual(r.actual, pr ? pr[0] : resA.lo.net, pr ? pr[1] : resA.hi.net, resA.upper) : "";
+    acEl.hidden = !hasAct; acEl.textContent = hasAct ? `以「${aName}」比對：` + (cmp || (resA.lo ? "" : "這個方式沒有試算數字可比對")) + (r.actualMethod === "" ? "（你還沒選實際退款方式，暫用上方選的）" : "") + (am === "str" && state.receipts.filter(x => actualMethodOf(x) === "str").length > 1 ? "。Self Tax Refund 單張用「捨去 100 日圓前」的金額比對（機台是整次合計才捨去），機台只印合計，單張金額若是自己推算的，請以合計為準" : "") : "";
+    const stName = stn ? stn.name : "", dTxt = r.date ? shortDate(r.date) : "未填日期";
+    $("#rs" + i).innerHTML = `<div class="rs1">${esc(dTxt)}　${esc(stName)}</div>` + (hasAct ? `<div class="rs2 act">實際：${esc(aName)} ¥${fmt(Number(r.actual))}</div>` : "") + (res.lo ? `<div class="${hasAct ? "rs3" : "rs2"}">試算：${esc(mName)} ${res.upper ? "最多 " : ""}¥${res.lo.net === res.hi.net ? fmt(res.lo.net) : fmt(res.lo.net) + " 至 " + fmt(res.hi.net)}</div>` : `<div class="rs3">${r.amount ? "這張暫時無法試算" : "輸入金額後顯示試算"}</div>`);
     const iss = dateIssues(r.date, state.settings.depart, todayStr()).map(x => `<div class="alert warn">${esc(x)}</div>`);
     const grp = sameDayGroups(state.receipts)[r.store + "|" + r.date];
     if (grp && grp.n > 1) iss.push(`<div class="alert ${grp.pretax >= 5000 && Number(r.amount) > 0 && taxBase(Number(r.amount), r.type, Number(r.rate)).pretax < 5000 ? "warn" : "info"}">同一天在這家店有 ${grp.n} 張收據，未稅合計 ${fmt(grp.pretax)}。${grp.pretax >= 5000 && taxBase(Number(r.amount), r.type, Number(r.rate)).pretax < 5000 ? "單張未滿 5,000，但合計已達門檻，同店同日可合併成一張輸入。" : ""}</div>`);
@@ -1204,7 +1213,7 @@ function updateResults() {
   const filled = state.receipts.filter(r => r.actual !== "" && r.actual != null && !isNaN(Number(r.actual)) && Number(r.amount) > 0);
   let actHTML = "";
   if (filled.length) {
-    const actSum = filled.reduce((a, r) => a + Number(r.actual), 0), FA = totalsFor(filled.map(toCalc), s), cm = FA.lo ? compareActual(actSum, FA.lo, FA.hi, FA.upper) : "";
+    const actSum = filled.reduce((a, r) => a + Number(r.actual), 0), FA = totalsFor(filled.map(r => ({...toCalc(r), method: actualMethodOf(r)})), s), cm = FA.lo ? compareActual(actSum, FA.lo, FA.hi, FA.upper) : "";
     actHTML = `<div class="alert info"><b>已填實際入帳 ${filled.length} 張，合計 ${fmt(actSum)} 日圓</b>；這 ${filled.length} 張的試算合計是 ${FA.lo ? (FA.upper ? "最多 " : "") + rng(FA.lo, FA.hi) + " 日圓" : "無法試算"}。${cm ? esc(cm) + "。" : ""}${FA.tax > 0 && FA.lo ? `實際被扣 ${fmt(FA.tax - actSum)} 日圓（占消費稅 ${((FA.tax - actSum) / FA.tax * 100).toFixed(1)}%）。` : ""}</div>`;
   }
   $("#total").innerHTML = takaWarn + dueHTML + actHTML + (n || skip ? `<div class="net big"><span>合計實拿（${n} 張可試算）</span><b>${upper ? "最多 " : ""}${rng(tlo, thi)} 日圓</b>${twdTxt(tlo, thi)}${incl ? `<small>占含稅合計 ${fmt(incl)} 的 ${(tlo / incl * 100).toFixed(2)}%${tlo !== thi ? " 至 " + (thi / incl * 100).toFixed(2) + "%" : ""}</small>` : ""}</div>${feeNote}${strNote}${skip ? `<div class="alert warn">${skip} 張無法試算或不能用所選退款方式，未計入合計。</div>` : ""}${upper ? `<div class="alert warn">「最多」表示有查不到或未填的費用（例如發卡行海外手續費），實際可能更少。</div>` : ""}` : "");
@@ -1233,7 +1242,7 @@ function bindCalc() {
     const act = e.target.dataset.act, card = e.target.closest(".receipt"); if (!act || !card) return;
     const i = Number(card.dataset.i);
     if (act === "del") { state.receipts.splice(i, 1); renderCalc(); }
-    if (act === "dup") { state.receipts.splice(i + 1, 0, {...state.receipts[i], amount: "", dayTotal: "", actual: ""}); renderCalc(); const cs = document.querySelectorAll("#receipts .receipt"); if (cs[i + 1]) { cs[i + 1].scrollIntoView({block: "start", behavior: "smooth"}); const a = cs[i + 1].querySelector('[data-k="amount"]'); if (a) a.focus({preventScroll: true}); } }
+    if (act === "dup") { state.receipts.splice(i + 1, 0, {...state.receipts[i], amount: "", dayTotal: "", actual: "", actualMethod: ""}); renderCalc(); const cs = document.querySelectorAll("#receipts .receipt"); if (cs[i + 1]) { cs[i + 1].scrollIntoView({block: "start", behavior: "smooth"}); const a = cs[i + 1].querySelector('[data-k="amount"]'); if (a) a.focus({preventScroll: true}); } }
     if (act === "today") { state.receipts[i].date = todayStr(); card.querySelector('[data-k="date"]').value = state.receipts[i].date; updateResults(); }
   });
   $("#add").addEventListener("click", () => { state.receipts.push(newReceipt(state.receipts[state.receipts.length - 1])); renderCalc(); const cs = document.querySelectorAll("#receipts .receipt"); if (cs.length) cs[cs.length - 1].scrollIntoView({block: "start", behavior: "smooth"}); });
